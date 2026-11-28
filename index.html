@@ -282,12 +282,12 @@
         <button class="pill-tab active" id="btnLoft">二层木地板阁楼：显示</button>
       </div>
       <div class="toolbar-group">
-        <span style="font-size:12px;color:var(--text-dim);">5 套配色方案：</span>
-        <button class="pill-tab active" data-style="p3">双模黑白灰</button>
-        <button class="pill-tab" data-style="p1">暗夜极客</button>
-        <button class="pill-tab" data-style="p2">暖调原木</button>
-        <button class="pill-tab" data-style="p4">包豪斯金属橙</button>
-        <button class="pill-tab" data-style="p5">二手极简实用</button>
+        <span style="font-size:12px;color:var(--text-dim);">5 套方案评分倒序：</span>
+        <button class="pill-tab active" data-style="p2">No.1 暖调会客厅 81.2</button>
+        <button class="pill-tab" data-style="p1">No.2 暗夜极客 78.4</button>
+        <button class="pill-tab" data-style="p3">No.3 双模魔方 71.4</button>
+        <button class="pill-tab" data-style="p4">No.4 包豪斯橙 68.2</button>
+        <button class="pill-tab" data-style="p5">No.5 二手实用 67.6</button>
       </div>
     </div>
 
@@ -589,7 +589,7 @@ const ROOM = { W: 10.8, D: 8.6, H: 4.6, WEST_W: 2.8, LOFT_Y1: 2.1, LOFT_Y2: 6.1,
 
 const STATE = {
   scene: "office",
-  style: "p3",
+  style: "p2",
   viewMode: "split",
   curtainClosed: false,
   showFov: true,
@@ -601,38 +601,38 @@ const STATE = {
 };
 
 const STYLES = {
-  p3: {
-    name: "方案3 · 双模光影魔方",
-    badge: "全能百搭",
-    desc: "哑光炭灰+岩板白+原屋焦糖橙，全带轮可折叠桌+三色一体树脂堆叠椅，靠电动遮光帘与RGBW灯白天暖调沙龙、晚上极客直播。",
-    swatches: [{color:"#2d333f",label:"哑光炭灰"},{color:"#f1f5f9",label:"极简白"},{color:"#e67e45",label:"焦糖橙"},{color:"#0ea5e9",label:"夜播冰蓝"}],
-    floor:"#c8ced6", wallBack:"#e2e6ec", wallSide:"#3a4150", bgTop:"#151e30", bgBot:"#0a0e18", deskColor:"#3b4252", chairColor:"#334155", screenGlow:"rgba(56,189,248,0.86)"
-  },
-  p1: {
-    name: "方案1 · 暗夜极客指挥室",
-    badge: "对标参考图",
-    desc: "炭黑+深胡桃木+科技蓝光，深圳二手震旦黑桌+二手西昊M57+黑皮折叠椅，二层2.8m上帝视角俯拍双85寸算力矩阵。",
-    swatches: [{color:"#141821",label:"暗夜炭黑"},{color:"#5c4033",label:"深胡桃木"},{color:"#38bdf8",label:"算力蓝光"},{color:"#d96b38",label:"焦糖橙"}],
-    floor:"#5d6678", wallBack:"#2a3345", wallSide:"#1d2432", bgTop:"#0d1628", bgBot:"#060911", deskColor:"#5c4033", chairColor:"#1e293b", screenGlow:"rgba(14,165,233,0.95)"
-  },
   p2: {
-    name: "方案2 · 暖调商业会客厅",
-    badge: "沙龙高成交",
-    desc: "浅胡桃原木+奶油米白+琴叶榕绿，平价胡桃木桌+二手浅灰工学椅+法式曲木皮垫堆叠椅，像私董会客厅一样松弛高信任。",
+    name: "第1名 · 温暖商业会客厅 · 81.2分",
+    badge: "沙龙92分 · 摄影90分",
+    desc: "浅胡桃原木+奶油米白+14平胡桃木声学格栅+195元曲木皮垫堆叠椅，980沙龙体面度与4.6m挑高吸音全场断层第一。",
     swatches: [{color:"#a67c52",label:"浅胡桃木"},{color:"#efece6",label:"奶油白"},{color:"#3f6e51",label:"琴叶榕绿"},{color:"#d96b38",label:"焦糖橙"}],
     floor:"#ddd7cc", wallBack:"#ece8e0", wallSide:"#57534e", bgTop:"#241e1a", bgBot:"#120f0d", deskColor:"#966f4c", chairColor:"#8b6748", screenGlow:"rgba(251,191,36,0.82)"
   },
+  p1: {
+    name: "第2名 · 暗夜极客指挥室 · 78.4分",
+    badge: "直播93分 · 老板80分",
+    desc: "炭黑+深胡桃木+双85寸算力墙+二层2.8m上帝俯拍，抖音竖屏3秒王炸第一；深圳二手震旦桌加西昊M57桌椅仅4260元。",
+    swatches: [{color:"#141821",label:"暗夜炭黑"},{color:"#5c4033",label:"深胡桃木"},{color:"#38bdf8",label:"算力蓝光"},{color:"#d96b38",label:"焦糖橙"}],
+    floor:"#5d6678", wallBack:"#2a3345", wallSide:"#1d2432", bgTop:"#0d1628", bgBot:"#060911", deskColor:"#5c4033", chairColor:"#1e293b", screenGlow:"rgba(14,165,233,0.95)"
+  },
+  p3: {
+    name: "第3名 · 双模光影魔方 · 71.4分",
+    badge: "员工88分第一",
+    desc: "哑光炭灰+岩板白+一键翻折带轮桌+京造Z9工学椅，天天上班最不压抑、清场最省力；需补墙面吸音并升级沙龙软垫椅。",
+    swatches: [{color:"#2d333f",label:"哑光炭灰"},{color:"#f1f5f9",label:"极简白"},{color:"#e67e45",label:"焦糖橙"},{color:"#0ea5e9",label:"夜播冰蓝"}],
+    floor:"#c8ced6", wallBack:"#e2e6ec", wallSide:"#3a4150", bgTop:"#151e30", bgBot:"#0a0e18", deskColor:"#3b4252", chairColor:"#334155", screenGlow:"rgba(56,189,248,0.86)"
+  },
   p4: {
-    name: "方案4 · 包豪斯金属焦糖橙",
-    badge: "网红出片王",
-    desc: "拉丝不锈钢银+焦糖橙+烟熏黑，镀铬腿黑木桌+爆款包豪斯Plia茶色亚克力折叠椅，强呼应原屋橙沙发与黑玻璃展示柜。",
+    name: "第4名 · 包豪斯金属焦糖橙 · 68.2分",
+    badge: "直播83分 · 潮流出片",
+    desc: "拉丝不锈钢银+焦糖橙+包豪斯Plia茶色亚克力折叠椅，潮酷辨识度高；但金属与硬亚克力反光重且久坐3小时偏累。",
     swatches: [{color:"#cbd5e1",label:"拉丝金属"},{color:"#e67e45",label:"包豪斯橙"},{color:"#1e242e",label:"烟熏炭黑"},{color:"#9a6b4c",label:"茶色透明"}],
     floor:"#cfd4dc", wallBack:"#e5e7eb", wallSide:"#2f3642", bgTop:"#1b1c26", bgBot:"#0b0c12", deskColor:"#262c38", chairColor:"#b45309", screenGlow:"rgba(230,126,69,0.86)"
   },
   p5: {
-    name: "方案5 · 二手极简实用派",
-    badge: "极致性价比",
-    desc: "全员死磕深圳二手大牌清仓，桌椅总价压到3800元内，省钱砸进120寸抗光巨幕+4K激光投影与吸音遮光，花小钱出大片。",
+    name: "第5名 · 二手极简实用派 · 67.6分",
+    badge: "老板90分 · 1.7万最省",
+    desc: "全套深圳二手桌椅仅3500元，配120寸抗光巨幕全案仅1.7万；但48元黑折叠椅拉低980沙龙体感且投影易挡光。",
     swatches: [{color:"#374151",label:"实用炭灰"},{color:"#f8fafc",label:"干净哑白"},{color:"#d96b38",label:"原屋橙"},{color:"#64748b",label:"钢木灰"}],
     floor:"#cfd5dc", wallBack:"#e8ecf0", wallSide:"#475569", bgTop:"#171d29", bgBot:"#0b0e15", deskColor:"#64748b", chairColor:"#334155", screenGlow:"rgba(56,189,248,0.8)"
   }
