@@ -1,0 +1,2338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>深圳蛇口太子湾 · 136㎡ LOFT 办公与直播空间规划</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-panel: #121722;
+      --bg-card: #181f2e;
+      --bg-hover: #212a3d;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f3f5f9;
+      --text-dim: #9aa4b8;
+      --text-muted: #6c768a;
+      --accent: #e67e45;
+      --accent-soft: rgba(230, 126, 69, 0.16);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.15);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --purple: #a78bfa;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* 顶部栏 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 14, 20, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #c25922);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(230, 126, 69, 0.35);
+      flex-shrink: 0;
+    }
+    .brand-title h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .brand-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+    .brand-meta span {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 1px 7px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+
+    .scene-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--bg-panel);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .scene-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .scene-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+    .scene-btn.active {
+      background: linear-gradient(135deg, var(--accent), #d36a30);
+      color: #fff;
+      box-shadow: 0 3px 12px rgba(230, 126, 69, 0.35);
+    }
+
+    /* 主容器 */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 18px 20px 60px;
+    }
+
+    /* 画布控制台 */
+    .studio-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .studio-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.015);
+    }
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-tab {
+      background: var(--bg-card);
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .pill-tab:hover { color: var(--text); border-color: var(--border-strong); }
+    .pill-tab.active {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .pill-tab.accent-on {
+      background: var(--accent-soft);
+      color: #ff9c66;
+      border-color: rgba(230, 126, 69, 0.45);
+    }
+    .divider-v {
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+      margin: 0 4px;
+    }
+
+    /* 视口网格 */
+    .viewport-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      min-height: 540px;
+      position: relative;
+    }
+    .viewport-grid.mode-3d { grid-template-columns: 1fr; }
+    .viewport-grid.mode-2d { grid-template-columns: 1fr; }
+    .viewport-grid.mode-3d .pane-2d { display: none; }
+    .viewport-grid.mode-2d .pane-3d { display: none; }
+
+    .pane {
+      position: relative;
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+    }
+    .pane-3d {
+      background: radial-gradient(circle at 50% 35%, #161d2e 0%, #0b0f18 100%);
+      border-right: 1px solid var(--border);
+    }
+    .pane-2d {
+      background: #0d121c;
+    }
+    .pane-badge {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .badge-chip {
+      background: rgba(11, 14, 20, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+    .badge-sub {
+      background: rgba(11, 14, 20, 0.65);
+      color: var(--text-dim);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+
+    #canvas3d {
+      width: 100%;
+      height: 540px;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+    #canvas3d:active { cursor: grabbing; }
+
+    .camera-bar {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .camera-bar > * { pointer-events: auto; }
+    .cam-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      background: rgba(11, 14, 20, 0.8);
+      backdrop-filter: blur(10px);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .cam-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .cam-btn:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+    .cam-btn.active { background: var(--accent); color: #fff; font-weight: 600; }
+
+    .zoom-box {
+      display: flex;
+      gap: 4px;
+      background: rgba(11, 14, 20, 0.8);
+      backdrop-filter: blur(10px);
+      padding: 4px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+    .zoom-btn {
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .zoom-btn:hover { background: rgba(255,255,255,0.14); }
+
+    /* 2D SVG 面板 */
+    .svg-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 44px 16px 46px;
+      overflow: hidden;
+    }
+    #plan2d {
+      width: 100%;
+      height: 100%;
+      max-height: 455px;
+    }
+    .legend-2d {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--text-dim);
+      background: rgba(11, 14, 20, 0.78);
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .dot { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+
+    /* 悬浮详情信息条 */
+    .inspect-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: rgba(24, 31, 46, 0.65);
+    }
+    .inspect-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 240px;
+    }
+    .inspect-tag {
+      background: var(--accent-soft);
+      color: #ff9c66;
+      border: 1px solid rgba(230, 126, 69, 0.35);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .inspect-text strong { font-size: 13px; color: var(--text); margin-right: 8px; }
+    .inspect-text span { font-size: 12px; color: var(--text-dim); }
+    .hud-trigger {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(99, 102, 241, 0.2));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--blue);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .hud-trigger:hover { background: rgba(56, 189, 248, 0.28); }
+
+    /* 工作台主导航 Tab */
+    .section-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .sec-tab {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sec-tab:hover { color: var(--text); border-color: var(--border-strong); }
+    .sec-tab.active {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(230, 126, 69, 0.35);
+    }
+    .sec-panel { display: none; }
+    .sec-panel.active { display: block; }
+
+    /* 通用网格与卡片 */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card p, .card li { font-size: 13px; color: var(--text-dim); }
+    .card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+
+    /* 指标卡 */
+    .kpi-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .kpi-label { font-size: 12px; color: var(--text-dim); }
+    .kpi-val { font-size: 24px; font-weight: 800; margin-top: 4px; letter-spacing: -0.5px; }
+    .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+    .c-orange { color: var(--accent); }
+    .c-blue { color: var(--blue); }
+    .c-green { color: var(--green); }
+    .c-amber { color: var(--amber); }
+
+    /* 风格选择卡 */
+    .style-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+    .style-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .style-card.active {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, rgba(230, 126, 69, 0.08), var(--bg-panel));
+      box-shadow: 0 8px 24px rgba(230, 126, 69, 0.14);
+    }
+    .style-rec {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+    .swatches { display: flex; gap: 6px; margin: 12px 0; }
+    .swatch {
+      flex: 1;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.14);
+      position: relative;
+    }
+    .swatch span {
+      position: absolute;
+      bottom: -18px;
+      left: 0;
+      font-size: 10px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* 采购清单表格 */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 11px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-dim);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.row-off { opacity: 0.45; }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .tag-own { background: var(--green-soft); color: var(--green); }
+    .tag-must { background: var(--accent-soft); color: #ff9c66; }
+    .tag-pro { background: var(--blue-soft); color: var(--blue); }
+
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 2px 4px;
+    }
+    .qty-ctrl button {
+      width: 22px;
+      height: 22px;
+      border: none;
+      border-radius: 5px;
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .qty-ctrl button:hover { background: rgba(255,255,255,0.16); }
+    .qty-ctrl span { min-width: 22px; text-align: center; font-weight: 600; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #d66d34; }
+    .btn-ghost {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { background: var(--bg-hover); }
+
+    /* 自定义添加栏 */
+    .add-item-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 14px;
+      background: var(--bg-panel);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      align-items: center;
+    }
+    .add-item-bar input, .add-item-bar select {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+    }
+
+    /* 路由器专项推荐盒 */
+    .router-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(230, 126, 69, 0.06));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    /* 时间轴 */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .tl-node {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      position: relative;
+    }
+    .tl-node.highlight {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, rgba(230, 126, 69, 0.12), var(--bg-panel));
+    }
+    .tl-date { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .tl-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+
+    /* 直播 HUD 预览弹窗 */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-mask.show { display: flex; }
+    .modal-box {
+      background: #0f1420;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    }
+    .hud-phone {
+      position: relative;
+      background: radial-gradient(circle at 50% 42%, #1d2b44 0%, #090c14 75%);
+      padding: 18px 16px 20px;
+      color: #fff;
+    }
+    .hud-top-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .hud-metric-num { font-size: 24px; font-weight: 800; line-height: 1.1; }
+    .hud-topic {
+      background: rgba(0, 0, 0, 0.65);
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      font-size: 16px;
+      font-weight: 800;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+    .hud-stage-mock {
+      height: 190px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: linear-gradient(180deg, #10192b 0%, #172033 55%, #0d121d 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px;
+    }
+    .hud-wall-row {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr 1.3fr;
+      gap: 6px;
+      height: 76px;
+    }
+    .hud-screen {
+      background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(30,58,138,0.45));
+      border: 1px solid rgba(56,189,248,0.5);
+      border-radius: 5px;
+      padding: 5px;
+      font-size: 9px;
+      color: #bae6fd;
+    }
+    .hud-rack {
+      background: linear-gradient(180deg, rgba(59,130,246,0.5), rgba(37,99,235,0.15));
+      border: 1px solid rgba(96,165,250,0.7);
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 700;
+      color: #dbeafe;
+      box-shadow: 0 0 18px rgba(59,130,246,0.45);
+    }
+    .hud-desk-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1f2937;
+      color: #fff;
+      border: 1px solid var(--green);
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* 响应式适配 */
+    @media (max-width: 1024px) {
+      .viewport-grid { grid-template-columns: 1fr; }
+      .pane-3d { border-right: none; border-bottom: 1px solid var(--border); }
+      .grid-3, .grid-4, .timeline { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .topbar { padding: 10px 12px; }
+      .container { padding: 12px 12px 50px; }
+      .grid-3, .grid-2, .grid-4, .timeline { grid-template-columns: 1fr; }
+      #canvas3d { height: 390px; }
+      .pane { min-height: 390px; }
+      .scene-btn { padding: 6px 10px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">SZ</div>
+      <div class="brand-title">
+        <h1>深圳蛇口太子湾 · 136㎡ LOFT 空间与直播规划</h1>
+        <div class="brand-meta">
+          <span>实用约 100㎡</span>
+          <span>挑高 4.6m 井字梁</span>
+          <span>双层阁楼 + 吧台</span>
+          <span>2000M 下行 / 100M 上行</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene-pills" id="scenePills">
+      <button class="scene-btn active" data-scene="office">💼 日常办公</button>
+      <button class="scene-btn" data-scene="live">🎥 AI指挥室直播</button>
+      <button class="scene-btn" data-scene="salon">☕ 980元半天沙龙</button>
+      <button class="scene-btn" data-scene="keynote">🎤 年度演讲</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- 2D + 3D 交互空间画布 -->
+  <section class="studio-card">
+    <div class="studio-toolbar">
+      <div class="toolbar-group">
+        <button class="pill-tab active" data-view="split">2D+3D 对照</button>
+        <button class="pill-tab" data-view="3d">仅看 3D 立体</button>
+        <button class="pill-tab" data-view="2d">仅看 2D 平面</button>
+        <div class="divider-v"></div>
+        <button class="pill-tab accent-on" id="btnCurtain">遮光帘：关闭采光</button>
+        <button class="pill-tab active" id="btnCamFov">机位视场角：显示</button>
+        <button class="pill-tab active" id="btnLoft">二层阁楼：显示</button>
+      </div>
+
+      <div class="toolbar-group">
+        <span style="font-size:12px;color:var(--text-dim);">视觉风格：</span>
+        <button class="pill-tab active" data-style="hybrid">双模式智能控光</button>
+        <button class="pill-tab" data-style="cyber">暗夜极客指挥室</button>
+        <button class="pill-tab" data-style="warm">暖调商业沙龙</button>
+      </div>
+    </div>
+
+    <div class="viewport-grid" id="viewportGrid">
+      <!-- 3D 立体画布 -->
+      <div class="pane pane-3d">
+        <div class="pane-badge">
+          <span class="badge-chip">3D 立体空间模型</span>
+          <span class="badge-sub">拖拽 360° 旋转 · 点击家具/机位看配置</span>
+        </div>
+        <canvas id="canvas3d"></canvas>
+        <div class="camera-bar">
+          <div class="cam-presets" id="camPresets">
+            <button class="cam-btn active" data-cam="overview">全景鸟瞰</button>
+            <button class="cam-btn" data-cam="live45">45°直播高机位</button>
+            <button class="cam-btn" data-cam="north">北墙主舞台</button>
+            <button class="cam-btn" data-cam="loft">吧台与阁楼</button>
+            <button class="cam-btn" data-cam="top">近顶俯视</button>
+          </div>
+          <div class="zoom-box">
+            <button class="zoom-btn" id="zoomIn" title="放大">+</button>
+            <button class="zoom-btn" id="zoomOut" title="缩小">−</button>
+            <button class="zoom-btn" id="zoomReset" title="重置视角">↺</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2D 建筑平面蓝图 -->
+      <div class="pane pane-2d">
+        <div class="pane-badge">
+          <span class="badge-chip">2D 建筑平面蓝图</span>
+          <span class="badge-sub">推算尺寸 10.5m × 8.6m · 单位：米</span>
+        </div>
+        <div class="svg-wrap">
+          <svg id="plan2d" viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="legend-2d">
+          <span class="legend-item"><i class="dot" style="background:#5b6782"></i>场地原有保留</span>
+          <span class="legend-item"><i class="dot" style="background:#e67e45"></i>办公/沙龙桌椅</span>
+          <span class="legend-item"><i class="dot" style="background:#38bdf8"></i>AI大屏/算力矩阵</span>
+          <span class="legend-item"><i class="dot" style="background:#34d399"></i>机位与视场角</span>
+          <span class="legend-item"><i class="dot" style="background:#fbbf24"></i>灯光与演讲区</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部即时点位说明栏 -->
+    <div class="inspect-bar">
+      <div class="inspect-left">
+        <span class="inspect-tag" id="inspectTag">空间总览</span>
+        <div class="inspect-text">
+          <strong id="inspectTitle">7.7米纯白无柱北墙是全屋灵魂位</strong>
+          <span id="inspectDesc">点击 2D 或 3D 图中的任意大屏、办公桌、机位或吧台，即可查看尺寸规格与实战布景建议。</span>
+        </div>
+      </div>
+      <button class="hud-trigger" id="btnHudModal">📱 预览直播间 45° 高机位 + 数据 HUD 构图</button>
+    </div>
+  </section>
+
+  <!-- 规划工作台主 Tab -->
+  <nav class="section-tabs" id="sectionTabs">
+    <button class="sec-tab active" data-sec="sec-scene">🎯 当前场景部署与点位</button>
+    <button class="sec-tab" data-sec="sec-style">🎨 风格搭配与软装色板</button>
+    <button class="sec-tab" data-sec="sec-buy">🛒 电子产品与桌椅采购预算器</button>
+    <button class="sec-tab" data-sec="sec-plan">📅 落地排期与专业避坑清单</button>
+  </nav>
+
+  <!-- Panel 1: 当前场景部署详案 -->
+  <section class="sec-panel active" id="sec-scene">
+    <div class="grid-3" id="sceneDetailCards"></div>
+  </section>
+
+  <!-- Panel 2: 风格搭配与软装色板 -->
+  <section class="sec-panel" id="sec-style">
+    <div class="grid-3" id="styleCards"></div>
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="card">
+        <h3>🧱 软装与材质搭配原则</h3>
+        <ul>
+          <li><strong>墙地顶现状善用</strong>：原屋浅灰大板砖 + 白色井字梁天花板 + 深灰微水泥吧台墙 + 焦糖橙单人沙发底子极佳，无需砸墙硬装，移走靠窗老式红木桌椅即可瞬间升级现代极客商业空间。</li>
+          <li><strong>桌椅统一色系</strong>：所有新采购长条桌、双人办公桌与折叠椅统一选“哑光黑桌腿 + 深胡桃木或炭灰桌板”，与吧台深灰石纹、L型灰沙发形成统一视觉锚点，切忌买廉价亮白烤漆或杂色家具。</li>
+          <li><strong>声学与光影并重</strong>：落地窗现有单层白纱帘白天极易导致直播大屏反光发白，必须加装一层“深灰 90% 遮光电动卷帘/布帘”；同时扩充高密短绒地毯覆盖率并补局部吸音毡，消除 4.6m 挑高回声。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>💡 灯光色温与层级控制方案</h3>
+        <ul>
+          <li><strong>顶层基础光</strong>：保留现有井字梁轨道射灯，日常办公与沙龙开 4000K 中性暖白，人像肤色通透自然。</li>
+          <li><strong>人物面光与轮廓光</strong>：直接复用 301 带过来的爱图仕柔光灯笼挂顶/斜上作柔和主光，配合格栅柔光箱控制溢出，防止打亮背景墙削弱大屏对比度。</li>
+          <li><strong>背景科技氛围光</strong>：北墙大屏背后与底部加装 RGBW 线性洗墙灯带，直播切“冷青蓝 6500K + 暖琥珀 3000K 撞色”，瞬间还原参考图里的 AI 指挥中心电影感。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Panel 3: 电子产品与桌椅采购预算器 -->
+  <section class="sec-panel" id="sec-buy">
+    <!-- 路由器直推专区 -->
+    <div class="router-box">
+      <h3 style="font-size:15px;margin-bottom:8px;color:var(--blue);">📡 2000M 电信宽带路由器选型直推，可直接下单</h3>
+      <div class="grid-2" style="gap:12px;">
+        <div style="background:rgba(11,14,20,0.55);padding:12px 14px;border-radius:10px;border:1px solid var(--border);">
+          <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px;">首选稳妥方案：中兴问天 BE7200 Pro+ 路由器 + TP-Link 8口 2.5G 交换机</div>
+          <p style="font-size:12px;color:var(--text-dim);">总预算约 850 元。自带双 2.5G 网口，进线接 2000M 光猫不降速，出线直连 8 口 2.5G 铁壳交换机，稳定喂饱全部有线电脑与直播推流机，Wi-Fi 7 覆盖 100㎡ 无死角，穿阁楼也稳。</p>
+        </div>
+        <div style="background:rgba(11,14,20,0.55);padding:12px 14px;border-radius:10px;border:1px solid var(--border);">
+          <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px;">进阶极客方案：华硕 RT-BE86U 路由器 + 8口 2.5G 交换机</div>
+          <p style="font-size:12px;color:var(--text-dim);">总预算约 2100 元。带 10G + 多 2.5G 网口与硬核固件能力，支持直播推流最高 QoS 优先级保障，多台电脑同时上传素材、同步文件也不卡顿掉帧，适合长期重度高并发办公。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 预算汇总 KPI -->
+    <div class="grid-4" id="budgetKpis">
+      <div class="kpi-card">
+        <div class="kpi-label">301 搬迁 + 场地现成复用</div>
+        <div class="kpi-val c-green" id="kpiOwnCount">18 项</div>
+        <div class="kpi-sub">已省下核心相机灯光与基础电器预算</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">已选 · 基础必买新采</div>
+        <div class="kpi-val c-orange" id="kpiMustSum">¥0</div>
+        <div class="kpi-sub">12月6日入驻开播与办公刚需</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">已选 · 进阶出片升级</div>
+        <div class="kpi-val c-blue" id="kpiProSum">¥0</div>
+        <div class="kpi-sub">对标 AI 指挥室大屏与专业声学遮光</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">当前勾选总预算</div>
+        <div class="kpi-val c-amber" id="kpiTotalSum">¥0</div>
+        <div class="kpi-sub">可勾选开关或调数量实时测算</div>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <div class="toolbar-group" id="catFilters">
+        <button class="pill-tab active" data-cat="all">全部清单</button>
+        <button class="pill-tab" data-cat="own">已有资产复用</button>
+        <button class="pill-tab" data-cat="furniture">桌椅家具新采</button>
+        <button class="pill-tab" data-cat="electronics">电子网络与大屏</button>
+        <button class="pill-tab" data-cat="studio">直播声学与软装</button>
+      </div>
+      <div class="toolbar-group">
+        <button class="btn-ghost" id="btnResetBudget">恢复默认勾选</button>
+        <button class="btn-primary" id="btnCopyPlan">📋 复制已选采购清单发群</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:46px;">选用</th>
+            <th>物品名称与推荐规格</th>
+            <th style="width:92px;">分类</th>
+            <th style="width:92px;">优先级</th>
+            <th style="width:120px;">放置区域</th>
+            <th style="width:110px;">数量</th>
+            <th style="width:96px;">参考单价</th>
+            <th style="width:100px;">小计</th>
+          </tr>
+        </thead>
+        <tbody id="buyTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="add-item-bar">
+      <strong style="font-size:13px;">+ 临时追加规划项：</strong>
+      <input id="newItemName" type="text" placeholder="名称与规格，如：咖啡机 / 绿植" style="flex:1;min-width:180px;" />
+      <select id="newItemCat">
+        <option value="furniture">桌椅家具</option>
+        <option value="electronics">电子网络</option>
+        <option value="studio">直播软装</option>
+      </select>
+      <select id="newItemTier">
+        <option value="must">基础必买</option>
+        <option value="pro">进阶升级</option>
+      </select>
+      <input id="newItemPrice" type="number" placeholder="单价(元)" style="width:105px;" />
+      <input id="newItemQty" type="number" value="1" min="1" style="width:72px;" />
+      <button class="btn-primary" id="btnAddItem">加入清单</button>
+    </div>
+  </section>
+
+  <!-- Panel 4: 落地排期与专业避坑 -->
+  <section class="sec-panel" id="sec-plan">
+    <div class="timeline">
+      <div class="tl-node">
+        <div class="tl-date">11月28日 - 12月1日</div>
+        <div class="tl-title">下单采购 + 核对清单</div>
+        <p style="font-size:12px;color:var(--text-dim);">拍板桌椅、2.5G 路由器、大屏方案与遮光帘下单直寄代收点；确认房东电器清单并预约清走老式红木桌椅。</p>
+      </div>
+      <div class="tl-node">
+        <div class="tl-date">12月1日 - 12月2日</div>
+        <div class="tl-title">防断线切换 + 301 打包</div>
+        <p style="font-size:12px;color:var(--text-dim);">先在北京用 2 台笔记本搭好临时承载环境并完成切换；12月2日启动主设备与拍摄灯光器材精细打包。</p>
+      </div>
+      <div class="tl-node">
+        <div class="tl-date">12月3日 周四</div>
+        <div class="tl-title">物流整批发出</div>
+        <p style="font-size:12px;color:var(--text-dim);">升降桌、手写大屏、电脑矩阵、A7M4 灯光组及线下大课设备整车/顺丰大件发出，预计 3 天抵深。</p>
+      </div>
+      <div class="tl-node">
+        <div class="tl-date">12月5日 周六</div>
+        <div class="tl-title">提前抵深验场</div>
+        <p style="font-size:12px;color:var(--text-dim);">主理人提前抵深，确认代收快递到货清点、物业动线、门禁电源及 6 日入场安装细节。</p>
+      </div>
+      <div class="tl-node highlight">
+        <div class="tl-date">12月6日 周日 11:00</div>
+        <div class="tl-title">起租日四人落地合体</div>
+        <p style="font-size:12px;color:var(--text-dim);">电信宽带师傅上门装网，四人协同完成桌椅组装、算力与直播机位联调、系统恢复，当晚具备开播条件。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>⚠️ 基于看房视频实测的 5 个关键避坑点</h3>
+        <ul>
+          <li><strong>避坑一 · 4.6m 挑高回声混响重</strong>：看房视频里轻声对话已有明显空旷回音。开直播、办沙龙或年度演讲若不做吸音，人声会发空显廉价。务必扩大地毯覆盖面积、落地窗装厚重遮光帘，并在北墙两侧或侧墙配声学吸音板。</li>
+          <li><strong>避坑二 · 单层白纱帘导致屏幕泛白</strong>：东侧整面超高落地窗采光极强，白天开直播或用投影时，太阳直射会让背景大屏对比度暴跌、人脸阴阳脸。必须补装遮光率 90% 以上的深灰卷帘/布帘。</li>
+          <li><strong>避坑三 · 2000M 宽带被普通千兆口腰斩</strong>：普通路由器只有千兆口，最高跑 940M 直接浪费一半带宽。选带双 2.5G 口的路由加 8 口 2.5G 交换机，直播主推流电脑一律插有线网口。</li>
+          <li><strong>避坑四 · 45° 高机位高度与理线防绊倒</strong>：要拍出参考图同款高机位全景，相机必须架高到 2.2m 至 2.5m 且稳固防抖，地面走线统一贴防踩过线槽，避免沙龙 25 人走动踢断 HDMI 或电源。</li>
+          <li><strong>避坑五 · 大屏功率与插座负荷分路</strong>：北墙大屏矩阵、多台电脑主机与 9 盏补光灯若全插同一排插极易跳闸，建议北墙算力区与灯光区从不同墙面回路取电，配工业级 PDU 防雷插排。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🧩 12月6日现场落地分工看板</h3>
+        <ul>
+          <li><strong>摄影与网络技术位</strong>：对接电信 2000M 宽带上门安装、部署 2.5G 路由与交换机、架设 A7M4 采集卡、45° 主机位、手写屏机位与爱图仕/格栅三点布光。</li>
+          <li><strong>核心系统与总控位</strong>：统筹空间主点位拍板、算力设备桌联网通电、各核心电脑与自动化工作流适配恢复、联调直播推流 HUD 画面。</li>
+          <li><strong>现场布置与物流位，2人协作</strong>：核对代收快递清单、组装电脑长条桌与双人办公桌、搬移归位沙发与折叠椅、整理二层阁楼休息区及吧台茶歇物资。</li>
+          <li><strong>线上远程统筹位</strong>：全程远程跟进采购物流单号、宽带水电网缴费充值、物业沟通、周边酒店包月与保洁方案对接。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 直播 HUD 预览弹窗 -->
+<div class="modal-mask" id="hudModal">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border);">
+      <strong style="font-size:14px;">📱 AI 指挥室直播间 · 45° 构图与 HUD 预览</strong>
+      <button id="closeHud" style="background:none;border:none;color:var(--text-dim);font-size:18px;cursor:pointer;">✕</button>
+    </div>
+    <div class="hud-phone">
+      <div style="font-size:11px;color:var(--text-dim);margin-bottom:8px;display:flex;justify-content:space-between;">
+        <span>🔴 直播中 · 45°高机位全景</span>
+        <span>深圳蛇口 AI 指挥室</span>
+      </div>
+      <div class="hud-top-grid">
+        <div>
+          <div style="font-size:10px;color:#94a3b8;">Human 今日产出</div>
+          <div class="hud-metric-num" style="color:#fff;">3.6 <span style="font-size:11px;font-weight:400;">万字</span></div>
+          <div style="font-size:10px;color:#fb7185;margin-top:4px;">♥ 实时专注办公中</div>
+        </div>
+        <div>
+          <div style="font-size:10px;color:#94a3b8;">Agent 团队今日算力</div>
+          <div class="hud-metric-num" style="color:#38bdf8;">76.8 <span style="font-size:11px;font-weight:400;">亿 Token</span></div>
+          <div style="margin-top:5px;height:5px;border-radius:99px;background:rgba(255,255,255,0.12);overflow:hidden;">
+            <div style="width:78%;height:100%;background:linear-gradient(90deg,#38bdf8,#e67e45);"></div>
+          </div>
+        </div>
+      </div>
+      <div class="hud-topic">今日话题：AI 时代，一人公司如何用团队级算力放大十倍人效</div>
+      <div class="hud-stage-mock">
+        <div style="font-size:10px;color:#64748b;display:flex;justify-content:space-between;">
+          <span>顶部：原屋白色井字梁 + 暖暗洗墙光</span>
+          <span>北墙 7.7m 视觉矩阵</span>
+        </div>
+        <div class="hud-wall-row">
+          <div class="hud-screen">左 85" 大屏<br/>业务大盘与工作流</div>
+          <div class="hud-rack">蓝光<br/>算力柱</div>
+          <div class="hud-screen">右 85" 大屏<br/>多Agent实时任务墙</div>
+        </div>
+        <div style="display:flex;gap:4px;justify-content:center;">
+          <span style="font-size:9px;background:rgba(56,189,248,0.2);border:1px solid rgba(56,189,248,0.4);padding:2px 6px;border-radius:4px;">小屏1</span>
+          <span style="font-size:9px;background:rgba(56,189,248,0.2);border:1px solid rgba(56,189,248,0.4);padding:2px 6px;border-radius:4px;">小屏2</span>
+          <span style="font-size:9px;background:rgba(56,189,248,0.2);border:1px solid rgba(56,189,248,0.4);padding:2px 6px;border-radius:4px;">小屏3</span>
+          <span style="font-size:9px;background:rgba(56,189,248,0.2);border:1px solid rgba(56,189,248,0.4);padding:2px 6px;border-radius:4px;">小屏4</span>
+        </div>
+        <div class="hud-desk-row">
+          <span>前景：升降桌 + 多屏真机办公位</span>
+          <span style="color:#ff9c66;">右下保留弹幕净空区</span>
+        </div>
+      </div>
+      <p style="font-size:11px;color:var(--text-dim);margin-top:12px;">
+        实操要点：主机位架在西南高点，高度约 2.3m俯拍，保留顶部井字梁纵深感与北墙算力矩阵；OBS 叠加顶部半透明数据 HUD 与话题横条，底部 1/3 留给直播弹幕不遮人脸。
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">已复制</div>
+
+<script>
+// ======================== 核心状态 ========================
+const ROOM = { W: 10.5, D: 8.6, H: 4.6, LOFT_W: 2.85, LOFT_D: 3.9, LOFT_Z: 2.48 };
+
+const STATE = {
+  scene: "office",      // office | live | salon | keynote
+  style: "hybrid",      // hybrid | cyber | warm
+  viewMode: "split",    // split | 3d | 2d
+  curtainClosed: false,
+  showFov: true,
+  showLoft: true,
+  selectedId: null,
+  cam: { yaw: -0.68, pitch: 0.56, zoom: 1.0, panX: 0, panY: 0 },
+  targetCam: { yaw: -0.68, pitch: 0.56, zoom: 1.0, panX: 0, panY: 0 },
+  catFilter: "all"
+};
+
+const STYLES = {
+  hybrid: {
+    name: "双模式智能控光 · 白天会客 + 夜间极客",
+    badge: "强烈推荐",
+    desc: "硬件走高级哑光黑与胡桃木百搭底色，靠电动遮光帘 + RGBW 氛围洗墙灯实现秒切：白天拉纱帘办 980 元高信任下午茶沙龙，晚上降遮光帘开科技蓝光变身 AI 作战指挥室。",
+    swatches: [
+      { color: "#1c2028", label: "炭黑结构" },
+      { color: "#785a46", label: "深胡桃木" },
+      { color: "#e67e45", label: "焦糖橙" },
+      { color: "#38bdf8", label: "极客蓝光" },
+      { color: "#d8dce3", label: "微水泥灰" }
+    ],
+    floor: "#c6ccd4",
+    floorAlt: "#b8c0ca",
+    wallBack: "#dce1e8",
+    wallSide: "#383f4d",
+    accentLight: "#38bdf8",
+    warmLight: "#f59e0b",
+    bgTop: "#161e30",
+    bgBot: "#0b0f19",
+    deskColor: "#5c4334",
+    screenGlow: "rgba(56,189,248,0.85)"
+  },
+  cyber: {
+    name: "暗夜极客 · AI 指挥中心风",
+    badge: "对标参考图",
+    desc: "致敬高转化 AI 实战直播间：全天候降下深灰遮光帘，压暗环境漫射光，以北墙巨型双大屏 + 蓝光算力柱 + 多排小屏阵列作为唯一视觉焦点，强化技术壁垒与高客单信赖感。",
+    swatches: [
+      { color: "#0f1522", label: "暗夜底调" },
+      { color: "#1e293b", label: "机柜深蓝" },
+      { color: "#38bdf8", label: "算力荧光蓝" },
+      { color: "#e67e45", label: "沙发焦糖橙" },
+      { color: "#475569", label: "金属枪灰" }
+    ],
+    floor: "#606a7c",
+    floorAlt: "#525c6e",
+    wallBack: "#2c3548",
+    wallSide: "#1f2634",
+    accentLight: "#0ea5e9",
+    warmLight: "#e67e45",
+    bgTop: "#0e172a",
+    bgBot: "#060911",
+    deskColor: "#2b3242",
+    screenGlow: "rgba(14,165,233,0.95)"
+  },
+  warm: {
+    name: "暖调极简 · 商业沙龙会客厅风",
+    badge: "沙龙亲和力",
+    desc: "放大原屋浅灰大板砖与超高落地窗的自然采光优势，搭配大面积胡桃木桌、绿植与焦糖橙软装，营造像高定私董会客厅一样的松弛氛围，降低初次到场嘉宾防备心。",
+    swatches: [
+      { color: "#e5e1d8", label: "暖白基调" },
+      { color: "#9c7453", label: "温润原木" },
+      { color: "#e67e45", label: "焦糖暖橙" },
+      { color: "#4d7c5b", label: "琴叶榕绿" },
+      { color: "#57534e", label: "暖深岩灰" }
+    ],
+    floor: "#dbd6cc",
+    floorAlt: "#cfc8bc",
+    wallBack: "#ece8e0",
+    wallSide: "#57534e",
+    accentLight: "#fbbf24",
+    warmLight: "#ea580c",
+    bgTop: "#241f1c",
+    bgBot: "#12100e",
+    deskColor: "#8a6244",
+    screenGlow: "rgba(251,191,36,0.8)"
+  }
+};
+
+// ======================== 四大场景物体与点位定义 ========================
+// 坐标：x ∈ [0, 10.5] (西→东), y ∈ [0, 8.6] (北墙→南侧), z ∈ [0, 4.6] (地面→顶)
+function getSceneObjects(scene) {
+  const st = STYLES[STATE.style];
+  const base = [
+    // 场地原有固定区，所有场景均存在
+    {
+      id: "bar_island", name: "原岩板岛台吧台", tag: "场地原有", kind: "fixed",
+      x: 0.95, y: 1.5, z: 0, w: 1.75, d: 2.0, h: 1.02, color: "#4b5260",
+      desc: "深灰石纹岛台 + 2把高脚椅，后方配冰箱、微波炉、嵌入式电器高柜与小米直饮净水器。日常接水冲咖啡，沙龙直接变身下午茶歇台。"
+    },
+    {
+      id: "appliance_wall", name: "嵌入式黑电器高柜", tag: "场地原有", kind: "fixed",
+      x: 0.08, y: 0.4, z: 0, w: 0.72, d: 3.3, h: 2.45, color: "#272c36",
+      desc: "原屋精装深灰/黑色嵌入式电器墙，含微波炉、蒸烤箱、冰箱与收纳格，无需额外添置大家电。"
+    },
+    {
+      id: "rug", name: "大厅防回声扩展地毯", tag: "声学软装", kind: "rug",
+      x: 3.0, y: 4.3, z: 0.01, w: 4.2, d: 3.6, h: 0.03, color: STATE.style === "cyber" ? "#334155" : "#aeb6be",
+      desc: "保留现有浅灰金纹大地毯，并建议补充同色系高密短绒地毯覆盖中央区域，显著吸收 4.6m 挑高空间的空旷回声。"
+    },
+    {
+      id: "sofa_l", name: "深灰 L 型大沙发", tag: "场地原有", kind: "fixed",
+      x: 0.25, y: 4.5, z: 0, w: 1.05, d: 3.4, h: 0.78, color: "#555d6b",
+      desc: "原屋自带现代极简深灰大沙发，坐感舒适。日常接待访客，直播可作为 3 号商业对谈/访谈背景角，沙龙则作为前排贵宾席。"
+    },
+    {
+      id: "sofa_l2", name: "L型沙发贵妃位", tag: "场地原有", kind: "fixed",
+      x: 1.3, y: 4.5, z: 0, w: 1.15, d: 1.1, h: 0.78, color: "#5c6575",
+      desc: "与 L 型沙发一体的贵妃榻位，配合灰橙双圆凳构成 5-6 人围坐会客角。"
+    },
+    {
+      id: "orange_sofa", name: "焦糖橙懒人单人沙发", tag: "场地原有 · 视觉点缀", kind: "accent",
+      x: 1.75, y: 6.6, z: 0, w: 1.05, d: 1.05, h: 0.72, color: "#d96b38",
+      desc: "全屋标志性爱马仕焦糖橙单人沙发，提亮黑白灰空间质感，非常适合作为短视频轻对谈、访谈特写坐席。"
+    },
+    {
+      id: "plant_ne", name: "大型琴叶榕绿植", tag: "软装氛围", kind: "plant",
+      x: 9.55, y: 0.55, z: 0, w: 0.75, d: 0.75, h: 1.85, color: "#3d7a5a",
+      desc: "置于落地窗与北墙交角处，柔化极简灰与大屏的硬朗科技感，在直播广角镜头里极度加分。"
+    }
+  ];
+
+  // 北墙 AI 视觉大屏矩阵，所有场景常驻，不同场景展示重点不同
+  const wallMatrix = [
+    {
+      id: "screen_left", name: "北墙左主屏 · 85寸 4K 商显", tag: "AI大屏矩阵", kind: "screen",
+      x: 3.45, y: 0.12, z: 1.08, w: 1.92, d: 0.1, h: 1.12, color: "#1d4ed8",
+      desc: "对标参考图左大屏：日常投屏团队业务数据看板，直播展示实时工作流画面，沙龙/演讲作为主 PPT 演示屏。预算也可与 120 寸抗光激光投影二选一。"
+    },
+    {
+      id: "rack_center", name: "中央 AI 算力光柱 / 机柜视觉墙", tag: "核心吸睛锚点", kind: "rack",
+      x: 5.55, y: 0.14, z: 0.35, w: 1.15, d: 0.42, h: 2.15, color: "#2563eb",
+      desc: "打造参考图同款科技纵深感：可用黑色玻璃展示机柜放交换机/算力主机 + 竖向科技蓝灯条，让进入直播间与线下沙龙的客户第一眼记住团队硬实力。"
+    },
+    {
+      id: "screen_right", name: "北墙右主屏 · 85寸 4K 商显", tag: "AI大屏矩阵", kind: "screen",
+      x: 6.88, y: 0.12, z: 1.08, w: 1.92, d: 0.1, h: 1.12, color: "#0284c7",
+      desc: "对标参考图右大屏：实时轮播多 Agent 协同任务看板或学员案例转化墙，直播与沙龙现场极具视觉冲击力。"
+    },
+    {
+      id: "mini_screens", name: "底部状态监控小屏阵列 × 4", tag: "极客氛围细节", kind: "screen",
+      x: 3.6, y: 0.36, z: 0.42, w: 5.1, d: 0.25, h: 0.42, color: "#0ea5e9",
+      desc: "沿北墙下方矮柜/支架一字排开 4 台便携副屏或闲置平板，展示实时终端与系统看板，低成本拉满参考图同款硬核氛围。"
+    }
+  ];
+
+  let dynamic = [];
+  let cameras = [];
+  let lights = [];
+
+  if (scene === "office") {
+    dynamic = [
+      {
+        id: "boss_desk", name: "厂长电动升降桌，301搬入", tag: "核心办公+开播位", kind: "desk",
+        x: 4.9, y: 2.35, z: 0, w: 1.85, d: 0.85, h: 0.78, color: st.deskColor,
+        desc: "301 搬入的电动升降站立桌，配主显示器 + Mac Studio + 笔记本，坐姿办公、站立直播一键切换，背后直接借景北墙大屏矩阵。"
+      },
+      {
+        id: "compute_table", name: "长条算力设备桌，新采 2.4m", tag: "设备矩阵区", kind: "desk",
+        x: 8.65, y: 2.1, z: 0, w: 1.35, d: 2.8, h: 0.75, color: "#333c4d",
+        desc: "沿东侧落地窗内侧摆放，承接 301 长桌带过来的全部 iMac、MacBook、主机与小米打印机，自带理线槽与 PDU 防雷插排，不占用中央大开间。"
+      },
+      {
+        id: "team_desk_1", name: "双人协同办公桌 A，新采 1.6m", tag: "团队工位 1-2", kind: "desk",
+        x: 4.0, y: 5.2, z: 0, w: 1.65, d: 1.2, h: 0.75, color: st.deskColor,
+        desc: "配 2 把人体工学椅，供深圳固定协同成员日常办公，选带锁滚轮款，办沙龙或年度演讲时 2 分钟即可推靠侧墙清空场地。"
+      },
+      {
+        id: "team_desk_2", name: "双人协同办公桌 B，新采 1.6m", tag: "团队工位 3-4", kind: "desk",
+        x: 6.3, y: 5.2, z: 0, w: 1.65, d: 1.2, h: 0.75, color: st.deskColor,
+        desc: "配 2 把人体工学椅，总计满足含厂长在内 5 人舒适协同办公；同样建议选配万向刹车轮或折叠桌，兼顾空间弹性。"
+      },
+      {
+        id: "write_screen", name: "移动手写大屏，301搬入", tag: "短视频/讲课利器", kind: "screen",
+        x: 8.1, y: 5.6, z: 0, w: 0.35, d: 1.45, h: 1.75, color: "#2563eb",
+        desc: "301 搬入的可移动触控手写大屏，自带滑轮，平时靠东侧待命，录短视频讲解或沙龙拆解模型时随时推到中央。"
+      }
+    ];
+    cameras = [
+      { id: "cam1", label: "CAM-1 备用高机位", x: 3.3, y: 4.2, z: 2.2, tx: 5.8, ty: 1.5, fov: 46, dist: 4.5, desc: "日常随时待命的 45° 高机位，不用拆装，想开播 3 分钟即可推流。" }
+    ];
+  }
+
+  if (scene === "live") {
+    dynamic = [
+      {
+        id: "boss_desk", name: "主播核心升降桌，斜置 15° 更显纵深", tag: "1号主直播位", kind: "desk",
+        x: 4.6, y: 2.55, z: 0, w: 1.95, d: 0.9, h: 0.78, color: st.deskColor,
+        desc: "复刻参考图黄金构图：桌面对角朝向西南 45° 高机位，桌面陈列双屏 + 笔记本 + 音频接口，身后正对北墙双大屏与算力光柱。"
+      },
+      {
+        id: "compute_table", name: "靠窗算力真机墙，辅助入镜", tag: "信任背书区", kind: "desk",
+        x: 8.85, y: 2.2, z: 0, w: 1.15, d: 2.8, h: 0.75, color: "#333c4d",
+        desc: "多台电脑与主机真实运行，在全景镜头边缘形成硬核工作站氛围，观众弹幕自然聚焦提问装备与方法。"
+      },
+      {
+        id: "write_screen", name: "2号位 · 手写讲解大屏", tag: "2号干货切片位", kind: "screen",
+        x: 7.4, y: 4.4, z: 0, w: 1.35, d: 0.28, h: 1.78, color: "#0284c7",
+        desc: "专用于站立手写画图录深度短视频或直播中切画面讲解方法论，背景干净、镜头切换节奏强。"
+      },
+      {
+        id: "control_desk", name: "导播推流副控桌，ROG直播电脑", tag: "场控/中控位", kind: "desk",
+        x: 3.7, y: 6.4, z: 0, w: 1.5, d: 0.75, h: 0.75, color: "#333c4d",
+        desc: "摆放 301 带过来的 ROG 直播电脑、视频采集卡与音控设备，技术或运营同事在此控制 OBS 切换机位、弹出数据 HUD 与话题字条。"
+      }
+    ];
+    cameras = [
+      { id: "cam1", label: "CAM-1 45°全景高机位", x: 3.15, y: 4.85, z: 2.35, tx: 5.9, ty: 1.2, fov: 50, dist: 5.4, desc: "核心旗舰机位：重型液压三脚架升至 2.2-2.4m，广角镜头斜俯拍厂长 + 桌面装备 + 北墙双大屏算力矩阵，直接对标亚里士康德爆款直播间。" },
+      { id: "cam2", label: "CAM-2 中近景特写(A7M4)", x: 6.1, y: 4.3, z: 1.45, tx: 5.5, ty: 2.6, fov: 36, dist: 3.2, desc: "索尼 A7M4 配变焦镜头抓人物正面特写与手写大屏讲解画面，用于高质感切片与主副机位无缝切换。" },
+      { id: "cam3", label: "CAM-3 沙发访谈位", x: 4.2, y: 6.8, z: 1.3, tx: 1.3, ty: 5.9, fov: 42, dist: 3.4, desc: "对准深灰 L 型沙发与焦糖橙懒人沙发，邀请私董/嘉宾做客时 1 分钟切入双人对谈直播。" }
+    ];
+    lights = [
+      { id: "l1", label: "爱图仕柔光灯笼(顶主光)", x: 4.2, y: 3.6, z: 2.6, desc: "高挂柔光灯笼照亮人物面部与桌面，光线均匀不抢背景大屏风头。" },
+      { id: "l2", label: "格栅柔光箱(轮廓控光)", x: 6.9, y: 2.1, z: 2.2, desc: "加装 301 现有格栅精确收束光线，勾勒主播肩部轮廓，绝不漏光把北墙大屏照白。" }
+    ];
+  }
+
+  if (scene === "salon") {
+    dynamic = [
+      {
+        id: "salon_host", name: "980元沙龙主讲+答疑区", tag: "核心转化场", kind: "desk",
+        x: 5.3, y: 1.75, z: 0, w: 1.4, d: 0.7, h: 0.95, color: st.deskColor,
+        desc: "下午 2:00-3:00 主题分享，3:00-5:00 面对面深度答疑与后端升单；紧贴北墙大屏矩阵，所有案例与拆解一屏直出。"
+      },
+      {
+        id: "write_screen", name: "侧翼手写拆解大屏", tag: "现场诊断板书", kind: "screen",
+        x: 8.2, y: 1.65, z: 0, w: 1.3, d: 0.25, h: 1.75, color: "#0284c7",
+        desc: "答疑环节现场给学员画商业模式与私域漏斗，直观专业，同时也是短视频绝佳黄金切片素材。"
+      },
+      {
+        id: "tea_cart", name: "轻茶歇移动推车", tag: "下午茶体验", kind: "accent",
+        x: 2.95, y: 2.35, z: 0, w: 0.85, d: 0.55, h: 0.85, color: "#e67e45",
+        desc: "紧邻岩板吧台，配咖啡、气泡水、水果点心，下午茶歇 15 分钟顺滑促成私董、铁军与新客自然破冰。"
+      },
+      {
+        id: "demo_zone", name: "AI 实战真机体验长桌", tag: "升单信任加分项", kind: "desk",
+        x: 8.95, y: 4.5, z: 0, w: 1.05, d: 2.9, h: 0.75, color: "#333c4d",
+        desc: "把日常电脑矩阵推靠落地窗整洁陈列，保持屏幕实时运行，中场休息让嘉宾近距离体验 AI 工具，大幅提升现场转化率。"
+      }
+    ];
+    // 3排 × 7把 = 21 把沙龙折叠椅，中间留 1.2m 摄影游走通道
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 7; c++) {
+        const cx = 3.55 + c * 0.72 + (c >= 4 ? 0.25 : 0);
+        const cy = 3.55 + r * 1.15;
+        dynamic.push({
+          id: `chair_${r}_${c}`, name: `沙龙折叠椅 第${r+1}排`, tag: "可叠放收纳", kind: "chair",
+          x: cx, y: cy, z: 0, w: 0.46, d: 0.46, h: 0.78, color: r === 0 ? "#d96b38" : "#475569",
+          desc: "预算约 45-50 元/把的哑光黑加厚折叠椅，单场可舒适容纳 21-26 位嘉宾，中间保留 1.2m 摄影师游走通道，会后 5 分钟全部收进吧台侧收纳车。"
+        });
+      }
+    }
+    cameras = [
+      { id: "cam1", label: "CAM-1 沙龙主讲全景", x: 5.9, y: 7.55, z: 1.85, tx: 5.8, ty: 1.5, fov: 48, dist: 6.2, desc: "置于观众后排居中高位，全程录制 1 小时分享 + 2 小时答疑，一次沙龙直接产出 10+ 条高质量剪辑短视频素材。" },
+      { id: "cam2", label: "CAM-2 嘉宾互动反打位", x: 3.1, y: 2.9, z: 1.55, tx: 6.2, ty: 5.2, fov: 46, dist: 4.4, desc: "专门拍现场嘉宾听课反应与提问瞬间，剪进宣传片与朋友圈素材，真实氛围感拉满。" }
+    ];
+    lights = [
+      { id: "l1", label: "主讲区柔光主灯", x: 3.9, y: 2.5, z: 2.5, desc: "确保主讲人在大屏前不黑脸，色温统一 4500K 兼顾自然光与室内温暖氛围。" }
+    ];
+  }
+
+  if (scene === "keynote") {
+    dynamic = [
+      {
+        id: "stage_podium", name: "年度演讲主舞台走位区，5m × 2.4m", tag: "TED 级演讲台", kind: "stage",
+        x: 3.45, y: 1.05, z: 0, w: 5.3, d: 2.1, h: 0.14, color: "#1e293b",
+        desc: "清空中央办公桌，在 7.7m 巨幅主屏前留出 5 米净宽走位舞台区，地面可铺深色地胶或纯黑舞台毡，镜头质感媲美专业演播厅。"
+      },
+      {
+        id: "prompter", name: "落地提词器 / 手写大屏，前侧斜置", tag: "演讲稳控保障", kind: "screen",
+        x: 5.35, y: 3.85, z: 0, w: 1.35, d: 0.25, h: 1.15, color: "#0284c7",
+        desc: "放低高度置于主机位正下方作为超大提词器，让主讲人视线自然平视镜头，零低头看稿痕迹。"
+      },
+      {
+        id: "side_storage", name: "办公桌临时靠墙停泊区", tag: "快速清场", kind: "desk",
+        x: 9.0, y: 3.4, z: 0, w: 1.15, d: 3.8, h: 0.75, color: "#2d3444",
+        desc: "所有带刹车滚轮的办公桌与设备桌统一推至落地窗内侧，拉上深灰遮光帘即可完全退出主镜头视野。"
+      }
+    ];
+    // 演讲观众席 3排 × 8把 = 24席，也可做纯镜头无观众录制
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 8; c++) {
+        const cx = 3.25 + c * 0.68;
+        const cy = 5.15 + r * 0.95;
+        dynamic.push({
+          id: `kchair_${r}_${c}`, name: `年度演讲观众席`, tag: "24-30席弹性阵型", kind: "chair",
+          x: cx, y: cy, z: 0, w: 0.44, d: 0.44, h: 0.76, color: "#3b475e",
+          desc: "支持两种形态：邀请 25 位核心私董/铁军现场助阵烘托掌声，或全部收起改为纯线上高规格无观众演播厅录制。"
+        });
+      }
+    }
+    cameras = [
+      { id: "cam1", label: "CAM-1 居中全景主机位", x: 6.05, y: 7.7, z: 1.65, tx: 6.05, ty: 1.4, fov: 44, dist: 6.4, desc: "正对北墙主屏中轴线，拍摄完整大屏 + 演讲者走位全身构图。" },
+      { id: "cam2", label: "CAM-2 45°演讲特写(A7M4)", x: 3.2, y: 4.5, z: 1.55, tx: 5.9, ty: 1.9, fov: 32, dist: 4.0, desc: "抓演讲者情绪表情与手势特写，切镜头时电影感十足。" },
+      { id: "cam3", label: "CAM-3 侧后方大广角机位", x: 8.6, y: 2.3, z: 2.2, tx: 5.4, ty: 5.4, fov: 56, dist: 5.0, desc: "从舞台侧上方越肩回拍演讲者背影与满场观众，年度演讲大片必杀镜头！" }
+    ];
+    lights = [
+      { id: "l1", label: "左前 45° 主面光(格栅)", x: 3.6, y: 3.2, z: 2.8, desc: "三点布光主光位，配蜂巢格栅控光防溢到主屏。" },
+      { id: "l2", label: "右前 45° 辅助柔光", x: 8.4, y: 3.2, z: 2.7, desc: "补足暗部阴影，走位到舞台右侧依然肤色通透。" },
+      { id: "l3", label: "顶部逆光轮廓灯", x: 6.0, y: 1.0, z: 3.4, desc: "借井字梁吊装轮廓背光，把演讲者从深色大屏背景中立体分离出来。" }
+    ];
+  }
+
+  return { objects: [...base, ...wallMatrix, ...dynamic], cameras, lights };
+}
+
+// ======================== 四大场景说明卡片数据 ========================
+const SCENE_DETAILS = {
+  office: [
+    {
+      title: "📐 空间分区与人效动线",
+      items: [
+        "【核心总控区】厂长电动升降桌居中靠北，背靠大屏，抬手即入直播态，零折腾切换。",
+        "【4人协同工位】2 张 1.6m 带刹车滚轮双人桌居中偏南，满足含厂长在内 5 人舒适协作。",
+        "【靠窗算力长桌】东侧 2.4m 长桌集中消化全部主机与打印机，散热集中、理线整洁。",
+        "【二层静谧休息阁楼】与一层办公物理分离，楼上放单人床或折叠沙发床专供午休小憩。"
+      ]
+    },
+    {
+      title: "🪑 桌椅选型核心原则",
+      items: [
+        "【全员移动化】新买双人办公桌务必选“带静音锁止万向轮”或折叠款，2 分钟即可清场变沙龙。",
+        "【承重与走线】算力长桌选 50mm 加厚钢架 + 桌下金属理线槽，放满多台主机不晃不乱。",
+        "【清理现状杂物】靠窗老式红木桌椅建议协调房东移走，瞬间释放 4㎡ 靠窗黄金采光区。"
+      ]
+    },
+    {
+      title: "🔌 网络与供电布局",
+      items: [
+        "【2000M 宽带入户】优先把光猫与 2.5G 主路由落在北墙或靠窗算力桌端，减少长距离跨屋走线。",
+        "【有线直连优先】直播电脑、核心主机一律走六类/超六类网线直连 2.5G 交换机，稳如磐石。",
+        "【分路取电】靠窗算力桌与北墙大屏分别接独立墙插回路，配 PDU 金属防雷插排。"
+      ]
+    }
+  ],
+  live: [
+    {
+      title: "🎥 三大直播机位黄金坐标",
+      items: [
+        "【CAM-1 旗舰 45° 高机位】架在西南高点，高度 2.2-2.4m，广角斜俯拍主播升降桌 + 北墙双大屏算力矩阵，完美还原参考图视觉震撼力。",
+        "【CAM-2 正面干货/手写特写】索尼 A7M4 接采集卡直出 4K 洁净画质，随时切到移动手写大屏拆解模型。",
+        "【CAM-3 沙发深度对谈位】对准深灰 L 型沙发 + 焦糖橙单人沙发，访谈私董与嘉宾零重新布景。"
+      ]
+    },
+    {
+      title: "🖥️ AI 指挥室背景墙搭建法",
+      items: [
+        "【上排双大屏】北墙 7.7m 留出居中 5.5m，左右各挂/立 1 台 85 寸 4K 商显，分别展示业务大盘与多 Agent 实时看板。",
+        "【中轴算力光柱】中间置黑色玻璃展示机柜 + 竖向科技蓝灯条，一眼拉满“真实算力指挥中心”信任感。",
+        "【下排状态小屏】底部矮桌一字排开 4 台便携副屏/旧平板，低成本复刻参考图底部多屏矩阵。"
+      ]
+    },
+    {
+      title: "💡 控光与 OBS 数据 HUD 建议",
+      items: [
+        "【遮光第一步】白天开播必降东侧深灰电动遮光帘，杜绝落地窗直射光把背景大屏照成灰白一片。",
+        "【三点控光】爱图仕柔光灯笼做柔和面光，301 现有格栅柔光箱做轮廓光防溢光。",
+        "【顶部数据 HUD】OBS 叠加半透明顶条，左侧展示今日产出字数、右侧展示 Agent 算力与任务数，居中压当日核心金句。"
+      ]
+    }
+  ],
+  salon: [
+    {
+      title: "☕ 980元半天沙龙 3 小时节奏与动线",
+      items: [
+        "【13:30-14:00 签到破冰】嘉宾从西侧入户直达岩板吧台领取下午茶，顺路参观靠窗 AI 实战真机长桌建立信任。",
+        "【14:00-15:00 干货主讲】北墙双大屏演示 + 侧翼手写大屏拆解，21-26 席折叠椅扇形聚拢能量场。",
+        "【15:00-17:00 答疑升单】拉近距离一对一诊断，私董与铁军老客坐前排沙发区示范互动，自然促成后端转化。"
+      ]
+    },
+    {
+      title: "🎬 全程录剪一体化布局",
+      items: [
+        "【1.2m 摄影黄金通道】折叠椅中间预留 1.2 米走廊，主讲与嘉宾之间留足安全景深，方便摄影游走抓拍。",
+        "【双机位同步录】后排高位全景机位 + 侧前方嘉宾反打机位同步录，单场沙龙直接产出 10+ 条高质量剪辑素材。",
+        "【无线收音扩声】配一拖四无线麦 + 桌面音箱，保证主讲与嘉宾提问在 100㎡ 空间听得清、录得纯。"
+      ]
+    },
+    {
+      title: "⚡ 5 分钟快速变身技巧",
+      items: [
+        "【办公桌靠边】2 张带轮双人桌推到东侧窗边与算力长桌对齐，瞬间清空 50㎡ 沙龙核心大厅。",
+        "【折叠椅快展】25 把折叠椅平时叠放在吧台后侧移动推车上，2 人 5 分钟即可按地标点位排完。",
+        "【吧台零成本复用】原屋岩板吧台 + 冰箱 + 小米净水器直接撑起轻茶歇，加 1 台移动餐车即可。"
+      ]
+    }
+  ],
+  keynote: [
+    {
+      title: "🎤 TED 级年度演讲主舞台方案",
+      items: [
+        "【5m 净宽走位台】清空中央全部桌椅，北墙巨幅大屏前铺深色舞台毡，主讲人拥有 5m × 2.2m 充裕走位空间。",
+        "【超大落地提词器】将 301 手写大屏降至低位放于主机位正下方，平视镜头流畅演讲不卡壳。",
+        "【双形态自由选】既可放 24-30 席核心私董/铁军现场助阵，也可清空做纯线上演播厅级无观众直播。"
+      ]
+    },
+    {
+      title: "📹 三机位大片级录播矩阵",
+      items: [
+        "【CAM-1 中轴全景】正对大屏中轴线，把巨幅主视觉与演讲者全身走位完整收进画面。",
+        "【CAM-2 45° 情绪特写】A7M4 变焦镜头紧盯面部微表情与手势，金句输出瞬间切特写张力拉满。",
+        "【CAM-3 舞台侧后越肩】从东侧高位越肩回拍演讲者与全场观众，年度演讲宣传片灵魂镜头。"
+      ]
+    },
+    {
+      title: "🔊 影视级布光与声学硬保障",
+      items: [
+        "【9 盏补光灯全动员】复用 301 带过来的 9 盏补光灯与格栅，完成左主光 + 右辅光 + 井字梁吊装轮廓背光 + 墙面洗墙。",
+        "【零杂光干扰】落地窗电动遮光帘 100% 闭合，室内只留舞台可控光源，成片质感直接拉到电影级。",
+        "【消回声必做】演讲全场声音洪亮，务必提前铺满扩展地毯并加装声学吸音板，保证声线浑厚扎实。"
+      ]
+    }
+  ]
+};
+
+// ======================== 采购清单数据 ========================
+const DEFAULT_ITEMS = [
+  // 已有资产复用
+  { id: "o1", name: "电动升降办公桌 + 全套桌面配件，301搬入", cat: "own", tier: "own", zone: "主办公/开播位", qty: 1, price: 0, checked: true },
+  { id: "o2", name: "可移动触控手写大显示屏，301搬入", cat: "own", tier: "own", zone: "短视频/演讲提词", qty: 1, price: 0, checked: true },
+  { id: "o3", name: "iMac / Mac Studio / MacBook / IN WIN 主机，301搬入，北京留2本", cat: "own", tier: "own", zone: "算力长桌+主桌", qty: 1, price: 0, checked: true },
+  { id: "o4", name: "ROG 直播专用电脑 + 视频采集卡 + 5根数字高清线，301搬入", cat: "own", tier: "own", zone: "导播中控位", qty: 1, price: 0, checked: true },
+  { id: "o5", name: "索尼 A7M4 相机 + 变焦镜头 + 电池假电池 + 罗德麦×2，301搬入", cat: "own", tier: "own", zone: "直播拍摄位", qty: 1, price: 0, checked: true },
+  { id: "o6", name: "补光灯×9 + 爱图仕柔光灯笼 + 格栅×3 + 柔光箱 + 三脚架×4，301搬入", cat: "own", tier: "own", zone: "全屋布光机位", qty: 1, price: 0, checked: true },
+  { id: "o7", name: "小米黑白喷墨打印机 + 线下大课设备，301搬入", cat: "own", tier: "own", zone: "算力长桌/储物", qty: 1, price: 0, checked: true },
+  { id: "o8", name: "深灰L型沙发 + 焦糖橙懒人沙发 + 双圆凳 + 茶几 + 吧台冰箱净水器，场地原有", cat: "own", tier: "own", zone: "会客与吧台区", qty: 1, price: 0, checked: true },
+
+  // 桌椅家具新采
+  { id: "f1", name: "加厚钢木长条算力设备桌 240×70cm，带桌下理线槽，炭黑/深胡桃木", cat: "furniture", tier: "must", zone: "靠窗算力区", qty: 1, price: 950, checked: true },
+  { id: "f2", name: "双人移动办公桌 160×120cm，配静音刹车万向轮，方便沙龙快速清场", cat: "furniture", tier: "must", zone: "中央协同办公区", qty: 2, price: 880, checked: true },
+  { id: "f3", name: "人体工学办公椅，哑光黑透气网面，配静音滚轮", cat: "furniture", tier: "must", zone: "4人固定工位", qty: 4, price: 520, checked: true },
+  { id: "f4", name: "沙龙加厚折叠椅，哑光黑皮垫款，含 1 台可叠放移动收纳推车", cat: "furniture", tier: "must", zone: "沙龙/演讲观众席", qty: 25, price: 48, checked: true },
+  { id: "f5", name: "二层阁楼休息区 折叠沙发床/1.2m单人床 + 遮光帘", cat: "furniture", tier: "must", zone: "二层 LOFT 阁楼", qty: 1, price: 1680, checked: true },
+  { id: "f6", name: "黑色玻璃视觉展示机柜 1.8m + 底部矮长柜，承托多台监控小屏", cat: "furniture", tier: "pro", zone: "北墙中轴视觉墙", qty: 1, price: 1450, checked: true },
+  { id: "f7", name: "轻奢移动茶歇推车，哑光黑+胡桃木双层", cat: "furniture", tier: "pro", zone: "吧台茶歇区", qty: 1, price: 320, checked: true },
+
+  // 电子网络与大屏
+  { id: "e1", name: "中兴问天 BE7200 Pro+ 双2.5G路由 + TP-Link 8口 2.5G 交换机，匹配2000M宽带", cat: "electronics", tier: "must", zone: "弱电/算力区", qty: 1, price: 850, checked: true },
+  { id: "e2", name: "工业级 8口 PDU 防雷机柜插排 + 超六类扁平网线套装 + 地面防踩过线槽", cat: "electronics", tier: "must", zone: "北墙+算力长桌", qty: 3, price: 190, checked: true },
+  { id: "e3", name: "【大屏方案A】85寸 4K 高亮商业大屏 + 移动立架，双屏拼出AI指挥室矩阵", cat: "electronics", tier: "pro", zone: "北墙左右主屏", qty: 2, price: 5200, checked: true },
+  { id: "e4", name: "【大屏方案B替代】120寸菲涅尔抗光幕 + 4K激光投影，若选方案A则取消此项", cat: "electronics", tier: "pro", zone: "北墙巨幕位", qty: 1, price: 7800, checked: false },
+  { id: "e5", name: "15.6寸 便携监控副屏 × 4，排在北墙底部复刻参考图多屏状态墙", cat: "electronics", tier: "pro", zone: "北墙底部小屏排", qty: 4, price: 480, checked: true },
+  { id: "e6", name: "4K 广角副机位摄像头/相机 + 2.8m 重型魔术腿高机位支架，专拍45°全景", cat: "electronics", tier: "pro", zone: "西南45°高机位", qty: 1, price: 2400, checked: true },
+  { id: "e7", name: "一拖四无线会议/沙龙麦克风 + 蓝牙/有线桌面扩声音箱，兼顾沙龙收音录剪", cat: "electronics", tier: "must", zone: "沙龙主讲+答疑", qty: 1, price: 1380, checked: true },
+
+  // 直播声学与软装
+  { id: "s1", name: "落地窗电动/拉珠深灰 90% 遮光帘，约 8m 宽 × 4.5m 高，解决白天反光刚需", cat: "studio", tier: "must", zone: "东侧整面落地窗", qty: 1, price: 2200, checked: true },
+  { id: "s2", name: "大面积高密防回声短绒地毯 3×4m，补足中央挑高吸音", cat: "studio", tier: "must", zone: "大厅中央核心区", qty: 1, price: 890, checked: true },
+  { id: "s3", name: "极简装饰声学吸音板套装，深灰木纹格栅款，消除 4.6m 挑高空旷混响", cat: "studio", tier: "pro", zone: "北墙两侧/西侧墙", qty: 1, price: 1200, checked: true },
+  { id: "s4", name: "RGBW 智能洗墙氛围灯条 + 机柜科技蓝灯管，支持手机一键切换色温场景", cat: "studio", tier: "pro", zone: "北墙背景+井字梁", qty: 1, price: 680, checked: true },
+  { id: "s5", name: "大型仿真/真株琴叶榕 + 天堂鸟绿植，配哑光黑水泥盆", cat: "studio", tier: "pro", zone: "窗角与吧台侧", qty: 2, price: 320, checked: true }
+];
+
+let BUY_ITEMS = [];
+function loadItems() {
+  try {
+    const saved = localStorage.getItem("sz_loft_planner_items_v1");
+    if (saved) {
+      BUY_ITEMS = JSON.parse(saved);
+      return;
+    }
+  } catch (_) {}
+  BUY_ITEMS = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+}
+function saveItems() {
+  try { localStorage.setItem("sz_loft_planner_items_v1", JSON.stringify(BUY_ITEMS)); } catch (_) {}
+}
+
+// ======================== 纯原生 3D 渲染引擎 ========================
+const canvas = document.getElementById("canvas3d");
+const ctx = canvas.getContext("2d");
+let hitRegions = [];
+
+function resizeCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+  canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function project(x, y, z) {
+  const cx = ROOM.W / 2;
+  const cy = ROOM.D / 2;
+  const cz = 1.4;
+  const rx = x - cx;
+  const ry = y - cy;
+  const rz = z - cz;
+
+  const cosY = Math.cos(STATE.cam.yaw), sinY = Math.sin(STATE.cam.yaw);
+  const x1 = rx * cosY - ry * sinY;
+  const y1 = rx * sinY + ry * cosY;
+
+  const cosP = Math.cos(STATE.cam.pitch), sinP = Math.sin(STATE.cam.pitch);
+  const y2 = y1 * cosP - rz * sinP;
+  const z2 = y1 * sinP + rz * cosP;
+
+  const rect = canvas.getBoundingClientRect();
+  const baseScale = Math.min(rect.width, rect.height) * 0.068 * STATE.cam.zoom;
+  const persp = 24 / (24 - y2 * 0.55);
+  const sx = rect.width * 0.5 + STATE.cam.panX + x1 * baseScale * persp;
+  const sy = rect.height * 0.54 + STATE.cam.panY - z2 * baseScale * persp;
+  return { x: sx, y: sy, depth: y2, scale: baseScale * persp };
+}
+
+function shadeHex(hex, factor) {
+  if (!hex || !hex.startsWith("#")) return hex;
+  const n = parseInt(hex.slice(1), 16);
+  let r = Math.min(255, Math.max(0, Math.round(((n >> 16) & 255) * factor)));
+  let g = Math.min(255, Math.max(0, Math.round(((n >> 8) & 255) * factor)));
+  let b = Math.min(255, Math.max(0, Math.round((n & 255) * factor)));
+  return `rgb(${r},${g},${b})`;
+}
+
+function drawPoly(pts, fill, stroke, lineWidth = 1) {
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+  ctx.closePath();
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth; ctx.stroke(); }
+}
+
+function makeBoxFaces(obj) {
+  const { x, y, z, w, d, h, color, id, name, kind } = obj;
+  const p = [
+    project(x, y, z),           // 0
+    project(x + w, y, z),       // 1
+    project(x + w, y + d, z),   // 2
+    project(x, y + d, z),       // 3
+    project(x, y, z + h),       // 4
+    project(x + w, y, z + h),   // 5
+    project(x + w, y + d, z + h),// 6
+    project(x, y + d, z + h)    // 7
+  ];
+  const isSel = STATE.selectedId === id;
+  const strokeCol = isSel ? "#fbbf24" : "rgba(0,0,0,0.28)";
+  const lw = isSel ? 2.2 : 0.85;
+
+  const faces = [
+    { pts: [p[4], p[5], p[6], p[7]], shade: 1.12, type: "top" },
+    { pts: [p[0], p[1], p[5], p[4]], shade: 0.88, type: "north" },
+    { pts: [p[2], p[3], p[7], p[6]], shade: 0.96, type: "south" },
+    { pts: [p[1], p[2], p[6], p[5]], shade: 0.78, type: "east" },
+    { pts: [p[3], p[0], p[4], p[7]], shade: 0.84, type: "west" }
+  ];
+
+  // 按每面法向屏幕朝向裁剪背面，简化为计算 2D 叉积，保留外侧面
+  const out = [];
+  for (const f of faces) {
+    const depth = (f.pts[0].depth + f.pts[1].depth + f.pts[2].depth + f.pts[3].depth) / 4;
+    let fill = shadeHex(color, f.shade);
+    if (kind === "screen" && f.type === "south") {
+      fill = STYLES[STATE.style].screenGlow;
+    } else if (kind === "rack" && f.type === "south") {
+      fill = "#3b82f6";
+    }
+    out.push({ pts: f.pts, depth, fill, stroke: strokeCol, lw, obj });
+  }
+  return out;
+}
+
+function render3D() {
+  const rect = canvas.getBoundingClientRect();
+  const W = rect.width, H = rect.height;
+  const st = STYLES[STATE.style];
+
+  // 背景渐变
+  const grad = ctx.createRadialGradient(W * 0.5, H * 0.32, 30, W * 0.5, H * 0.5, W * 0.75);
+  grad.addColorStop(0, st.bgTop);
+  grad.addColorStop(1, st.bgBot);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  hitRegions = [];
+
+  // 1. 地板 + 1m 建筑网格
+  const fl = [
+    project(0, 0, 0), project(ROOM.W, 0, 0),
+    project(ROOM.W, ROOM.D, 0), project(0, ROOM.D, 0)
+  ];
+  drawPoly(fl, st.floor, "rgba(255,255,255,0.22)", 1.5);
+
+  ctx.strokeStyle = "rgba(15,23,42,0.12)";
+  ctx.lineWidth = 0.8;
+  for (let gx = 1; gx < ROOM.W; gx++) {
+    const a = project(gx, 0, 0), b = project(gx, ROOM.D, 0);
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  }
+  for (let gy = 1; gy < ROOM.D; gy++) {
+    const a = project(0, gy, 0), b = project(ROOM.W, gy, 0);
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  }
+
+  // 2. 智能墙壁渲染：自动判断前景墙并透明化，360度旋转永不遮挡室内家具
+  const roomC = project(ROOM.W / 2, ROOM.D / 2, ROOM.H / 2);
+  const cN = project(ROOM.W / 2, 0, ROOM.H / 2);
+  const cW = project(0, ROOM.D / 2, ROOM.H / 2);
+  const cE = project(ROOM.W, ROOM.D / 2, ROOM.H / 2);
+
+  const wallN = [project(0, 0, 0), project(ROOM.W, 0, 0), project(ROOM.W, 0, ROOM.H), project(0, 0, ROOM.H)];
+  const wallW = [project(0, 0, 0), project(0, ROOM.D, 0), project(0, ROOM.D, ROOM.H), project(0, 0, ROOM.H)];
+  const wallE = [project(ROOM.W, 0, 0), project(ROOM.W, ROOM.D, 0), project(ROOM.W, ROOM.D, ROOM.H), project(ROOM.W, 0, ROOM.H)];
+
+  if (cN.depth <= roomC.depth + 0.5) {
+    drawPoly(wallN, st.wallBack, "rgba(255,255,255,0.18)", 1.2);
+    if (STATE.scene === "live" || STATE.scene === "keynote" || STATE.style === "cyber") {
+      const g1 = project(3.2, 0.05, 2.2), g2 = project(9.0, 0.05, 2.2);
+      const glow = ctx.createLinearGradient(g1.x, g1.y - 40, g2.x, g2.y + 40);
+      glow.addColorStop(0, "rgba(56,189,248,0)");
+      glow.addColorStop(0.5, STATE.style === "warm" ? "rgba(251,191,36,0.22)" : "rgba(56,189,248,0.26)");
+      glow.addColorStop(1, "rgba(56,189,248,0)");
+      drawPoly(wallN, glow, null);
+    }
+  } else {
+    drawPoly(wallN, "rgba(255,255,255,0.04)", "rgba(255,255,255,0.14)", 0.8);
+  }
+
+  if (cW.depth <= roomC.depth + 0.5) {
+    drawPoly(wallW, st.wallSide, "rgba(255,255,255,0.15)", 1.2);
+  } else {
+    drawPoly(wallW, "rgba(255,255,255,0.03)", "rgba(255,255,255,0.12)", 0.8);
+  }
+
+  // 3. 东侧超高落地双层玻璃幕墙窗，含遮光帘联动
+  if (cE.depth <= roomC.depth + 0.8) {
+    if (STATE.curtainClosed) {
+      drawPoly(wallE, "rgba(38, 45, 58, 0.78)", "rgba(255,255,255,0.22)", 1.2);
+      ctx.strokeStyle = "rgba(255,255,255,0.08)";
+      for (let cy = 0.5; cy < ROOM.D; cy += 0.5) {
+        const a = project(ROOM.W, cy, 0.1), b = project(ROOM.W, cy, ROOM.H - 0.1);
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+    } else {
+      drawPoly(wallE, "rgba(125, 211, 252, 0.12)", "rgba(125, 211, 252, 0.42)", 1.3);
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.45)";
+      ctx.lineWidth = 1.4;
+      for (let cy = 1.7; cy < ROOM.D; cy += 1.72) {
+        const a = project(ROOM.W, cy, 0), b = project(ROOM.W, cy, ROOM.H);
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+      const hA = project(ROOM.W, 0, 3.2), hB = project(ROOM.W, ROOM.D, 3.2);
+      ctx.beginPath(); ctx.moveTo(hA.x, hA.y); ctx.lineTo(hB.x, hB.y); ctx.stroke();
+    }
+  } else {
+    drawPoly(wallE, "rgba(125, 211, 252, 0.05)", "rgba(125, 211, 252, 0.25)", 0.9);
+  }
+
+  // 4. 顶部原屋标志性 3×3 白色井字梁天花板骨架，半透明线框不挡视线
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+  ctx.lineWidth = 1.6;
+  for (const bx of [2.85, 5.4, 8.0, ROOM.W]) {
+    const a = project(bx, 0, ROOM.H), b = project(bx, ROOM.D, ROOM.H);
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  }
+  for (const by of [0, 2.85, 5.7, ROOM.D]) {
+    const a = project(0, by, ROOM.H), b = project(ROOM.W, by, ROOM.H);
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  }
+
+  // 5. 二层 LOFT 休息阁楼 + 透明玻璃护栏
+  if (STATE.showLoft) {
+    const lw = ROOM.LOFT_W, ld = ROOM.LOFT_D, lz = ROOM.LOFT_Z;
+    const slab = [project(0, 0, lz), project(lw, 0, lz), project(lw, ld, lz), project(0, ld, lz)];
+    drawPoly(slab, "rgba(226, 232, 240, 0.82)", "rgba(15,23,42,0.5)", 1.3);
+    // 阁楼休息单人床示意
+    const bedFaces = makeBoxFaces({
+      id: "loft_bed", name: "二层阁楼休息区，沙发床/单人床", tag: "办公居住分离", kind: "loft",
+      x: 0.35, y: 0.6, z: lz + 0.02, w: 1.9, d: 1.25, h: 0.45, color: "#94a3b8",
+      desc: "二层挑空阁楼仅作午休与临时小憩区，不作长期居住；配折叠沙发床与遮光布帘，做到办公与生活彻底分开。"
+    });
+    bedFaces.sort((a, b) => a.depth - b.depth).forEach(f => drawPoly(f.pts, f.fill, f.stroke, f.lw));
+    // 玻璃护栏，东侧与南侧
+    const railE = [project(lw, 0, lz), project(lw, ld, lz), project(lw, ld, lz + 1.05), project(lw, 0, lz + 1.05)];
+    const railS = [project(0, ld, lz), project(lw, ld, lz), project(lw, ld, lz + 1.05), project(0, ld, lz + 1.05)];
+    drawPoly(railE, "rgba(186, 230, 253, 0.22)", "rgba(30, 41, 59, 0.85)", 2);
+    drawPoly(railS, "rgba(186, 230, 253, 0.22)", "rgba(30, 41, 59, 0.85)", 2);
+
+    const lbl = project(lw * 0.5, ld * 0.55, lz + 0.8);
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "600 11px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("二层 LOFT 休息阁楼", lbl.x, lbl.y);
+    hitRegions.push({
+      x: lbl.x, y: lbl.y, r: 34,
+      obj: { id: "loft_zone", name: "二层 LOFT 休息阁楼", tag: "标高 2.5m · 透明玻璃护栏", desc: "位于吧台正上方，视频实拍有完整线性顶灯与玻璃护栏。规划为午休/临时休息区，办公与居住分开，避免干扰团队工作。" }
+    });
+  }
+
+  // 6. 收集所有动态与固定家具，按中心深度从远到近排序渲染
+  const { objects, cameras, lights } = getSceneObjects(STATE.scene);
+  const sortedObjs = objects.map(o => {
+    const c = project(o.x + o.w / 2, o.y + o.d / 2, o.z + o.h / 2);
+    return { obj: o, center: c, depth: c.depth };
+  }).sort((a, b) => a.depth - b.depth);
+
+  for (const item of sortedObjs) {
+    const faces = makeBoxFaces(item.obj);
+    faces.sort((a, b) => a.depth - b.depth);
+    for (const f of faces) {
+      drawPoly(f.pts, f.fill, f.stroke, f.lw);
+    }
+    hitRegions.push({
+      x: item.center.x, y: item.center.y,
+      r: Math.max(18, Math.min(40, item.center.scale * Math.max(item.obj.w, item.obj.d) * 0.35)),
+      obj: item.obj
+    });
+
+    // 给重点物件打精简标签
+    if (["boss_desk", "compute_table", "screen_left", "rack_center", "screen_right", "write_screen", "salon_host", "stage_podium", "bar_island", "sofa_l", "orange_sofa", "control_desk", "demo_zone"].includes(item.obj.id)) {
+      const topPt = project(item.obj.x + item.obj.w / 2, item.obj.y + item.obj.d / 2, item.obj.z + item.obj.h + 0.18);
+      const shortName = item.obj.name.split("，")[0].split("·")[0].slice(0, 9);
+      ctx.font = "600 10px sans-serif";
+      const tw = ctx.measureText(shortName).width + 10;
+      ctx.fillStyle = STATE.selectedId === item.obj.id ? "rgba(230,126,69,0.92)" : "rgba(11,14,20,0.72)";
+      ctx.beginPath();
+      ctx.roundRect(topPt.x - tw / 2, topPt.y - 9, tw, 17, 5);
+      ctx.fill();
+      ctx.fillStyle = "#f8fafc";
+      ctx.textAlign = "center";
+      ctx.fillText(shortName, topPt.x, topPt.y + 3);
+    }
+  }
+
+  // 7. 渲染机位与视场角光锥
+  if (STATE.showFov) {
+    for (const c of cameras) {
+      const basePt = project(c.x, c.y, 0);
+      const headPt = project(c.x, c.y, c.z);
+      const ang = Math.atan2(c.ty - c.y, c.tx - c.x);
+      const half = (c.fov * Math.PI) / 360;
+      const pL = project(c.x + Math.cos(ang - half) * c.dist, c.y + Math.sin(ang - half) * c.dist, 1.1);
+      const pR = project(c.x + Math.cos(ang + half) * c.dist, c.y + Math.sin(ang + half) * c.dist, 1.1);
+
+      // 视场扇形半透明光束
+      drawPoly([headPt, pL, pR], "rgba(52, 211, 153, 0.15)", "rgba(52, 211, 153, 0.55)", 1.1);
+
+      // 三脚架立杆
+      ctx.strokeStyle = "#34d399";
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(basePt.x, basePt.y); ctx.lineTo(headPt.x, headPt.y); ctx.stroke();
+
+      // 相机圆点
+      ctx.fillStyle = STATE.selectedId === c.id ? "#fbbf24" : "#10b981";
+      ctx.beginPath(); ctx.arc(headPt.x, headPt.y, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.stroke();
+
+      ctx.font = "700 10px sans-serif";
+      const tw = ctx.measureText(c.label).width + 10;
+      ctx.fillStyle = "rgba(6, 78, 59, 0.88)";
+      ctx.beginPath(); ctx.roundRect(headPt.x - tw / 2, headPt.y - 24, tw, 17, 5); ctx.fill();
+      ctx.fillStyle = "#a7f3d0";
+      ctx.textAlign = "center";
+      ctx.fillText(c.label, headPt.x, headPt.y - 12);
+
+      hitRegions.push({ x: headPt.x, y: headPt.y, r: 22, obj: { id: c.id, name: c.label, tag: `机位高度 ${c.z}m`, desc: c.desc } });
+    }
+
+    // 灯光点位
+    for (const l of lights) {
+      const bPt = project(l.x, l.y, 0);
+      const hPt = project(l.x, l.y, l.z);
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.5)";
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(bPt.x, bPt.y); ctx.lineTo(hPt.x, hPt.y); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#fbbf24";
+      ctx.beginPath(); ctx.arc(hPt.x, hPt.y, 6, 0, Math.PI * 2); ctx.fill();
+      hitRegions.push({ x: hPt.x, y: hPt.y, r: 18, obj: { id: l.id, name: l.label, tag: "影视布光点位", desc: l.desc } });
+    }
+  }
+
+  // 方位指南提示
+  const northPt = project(ROOM.W * 0.56, -0.35, 0.2);
+  ctx.fillStyle = "rgba(255,255,255,0.65)";
+  ctx.font = "700 11px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("▲ 北墙主背景，7.7m 无柱纯白墙", northPt.x, Math.max(48, northPt.y));
+
+  const eastPt = project(ROOM.W + 0.45, ROOM.D * 0.5, 0.3);
+  ctx.fillStyle = "rgba(125,211,252,0.85)";
+  ctx.fillText("东 · 落地玻璃幕墙", Math.min(W - 60, eastPt.x), eastPt.y);
+}
+
+// 平滑动画循环
+function tick() {
+  const ease = 0.14;
+  let dirty = false;
+  for (const k of ["yaw", "pitch", "zoom", "panX", "panY"]) {
+    const diff = STATE.targetCam[k] - STATE.cam[k];
+    if (Math.abs(diff) > 0.0005) {
+      STATE.cam[k] += diff * ease;
+      dirty = true;
+    }
+  }
+  if (dirty) render3D();
+  requestAnimationFrame(tick);
+}
+
+// ======================== 2D SVG 精准建筑平面蓝图 ========================
+function render2D() {
+  const svg = document.getElementById("plan2d");
+  const ox = 48, oy = 46, scale = 48; // 1m = 48px -> 10.5m = 504px, 8.6m = 412.8px
+  const rw = ROOM.W * scale, rd = ROOM.D * scale;
+
+  let out = `
+    <defs>
+      <pattern id="grid2d" width="${scale}" height="${scale}" patternUnits="userSpaceOnUse">
+        <path d="M ${scale} 0 L 0 0 0 ${scale}" fill="none" stroke="rgba(148,163,184,0.12)" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <!-- 房间外框 -->
+    <rect x="${ox}" y="${oy}" width="${rw}" height="${rd}" fill="#121826" stroke="#94a3b8" stroke-width="3" rx="3"/>
+    <rect x="${ox}" y="${oy}" width="${rw}" height="${rd}" fill="url(#grid2d)"/>
+
+    <!-- 尺寸标注 -->
+    <line x1="${ox}" y1="${oy - 18}" x2="${ox + rw}" y2="${oy - 18}" stroke="#64748b" stroke-width="1"/>
+    <text x="${ox + rw / 2}" y="${oy - 23}" fill="#cbd5e1" font-size="11" text-anchor="middle" font-weight="600">总宽约 10.5m，北墙大开间主背景净宽约 7.7m</text>
+    <line x1="${ox - 18}" y1="${oy}" x2="${ox - 18}" y2="${oy + rd}" stroke="#64748b" stroke-width="1"/>
+    <text x="${ox - 24}" y="${oy + rd / 2}" fill="#cbd5e1" font-size="11" text-anchor="middle" transform="rotate(-90 ${ox - 24} ${oy + rd / 2})">纵深约 8.6m · 挑高 4.6m</text>
+
+    <!-- 东侧整面落地玻璃窗 -->
+    <rect x="${ox + rw - 4}" y="${oy + 10}" width="8" height="${rd - 20}" fill="${STATE.curtainClosed ? '#475569' : '#38bdf8'}" opacity="${STATE.curtainClosed ? '0.9' : '0.75'}"/>
+    <text x="${ox + rw + 16}" y="${oy + rd / 2}" fill="${STATE.curtainClosed ? '#94a3b8' : '#7dd3fc'}" font-size="11" text-anchor="middle" transform="rotate(90 ${ox + rw + 16} ${oy + rd / 2})">${STATE.curtainClosed ? '深灰电动遮光帘，已闭合' : '超高落地玻璃窗 + 白纱帘'}</text>
+
+    <!-- 二层阁楼虚线投影 -->
+    ${STATE.showLoft ? `
+      <rect x="${ox}" y="${oy}" width="${ROOM.LOFT_W * scale}" height="${ROOM.LOFT_D * scale}" fill="rgba(148,163,184,0.08)" stroke="#94a3b8" stroke-dasharray="6,4" stroke-width="1.5"/>
+      <text x="${ox + 8}" y="${oy + 16}" fill="#94a3b8" font-size="10">二层阁楼投影，标高2.5m · 休息区</text>
+    ` : ""}
+
+    <!-- 井字梁虚线参考 -->
+    <line x1="${ox + 5.4 * scale}" y1="${oy}" x2="${ox + 5.4 * scale}" y2="${oy + rd}" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4,6"/>
+    <line x1="${ox + 8.0 * scale}" y1="${oy}" x2="${ox + 8.0 * scale}" y2="${oy + rd}" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4,6"/>
+  `;
+
+  const { objects, cameras, lights } = getSceneObjects(STATE.scene);
+  for (const o of objects) {
+    const x = ox + o.x * scale;
+    const y = oy + o.y * scale;
+    const w = Math.max(6, o.w * scale);
+    const d = Math.max(6, o.d * scale);
+    let fill = "#475569", stroke = "rgba(255,255,255,0.35)";
+    if (o.kind === "rug") { fill = "rgba(148,163,184,0.14)"; stroke = "rgba(148,163,184,0.3)"; }
+    else if (o.kind === "desk") { fill = "rgba(230,126,69,0.72)"; stroke = "#fdba74"; }
+    else if (o.kind === "screen" || o.kind === "rack") { fill = "rgba(56,189,248,0.85)"; stroke = "#bae6fd"; }
+    else if (o.kind === "accent") { fill = "#e67e45"; stroke = "#fed7aa"; }
+    else if (o.kind === "chair") { fill = "rgba(230,126,69,0.48)"; stroke = "rgba(253,186,116,0.75)"; }
+    else if (o.kind === "stage") { fill = "rgba(251,191,36,0.16)"; stroke = "#fbbf24"; }
+    else if (o.kind === "plant") { fill = "#34d399"; stroke = "#a7f3d0"; }
+    const sel = STATE.selectedId === o.id;
+    const shortName = o.kind === "chair" || o.kind === "rug" || o.kind === "plant" ? "" : o.name.split("，")[0].split("·")[0].slice(0, 7);
+
+    out += `
+      <g class="svg-item" data-id="${o.id}" style="cursor:pointer;">
+        <rect x="${x}" y="${y}" width="${w}" height="${d}" rx="${o.kind === 'plant' ? 20 : 4}" fill="${fill}" stroke="${sel ? '#fbbf24' : stroke}" stroke-width="${sel ? 2.6 : 1.1}"/>
+        ${shortName ? `<text x="${x + w / 2}" y="${y + d / 2 + 4}" fill="#fff" font-size="10" font-weight="600" text-anchor="middle" pointer-events="none">${shortName}</text>` : ""}
+      </g>
+    `;
+  }
+
+  if (STATE.showFov) {
+    for (const c of cameras) {
+      const cx = ox + c.x * scale, cy = oy + c.y * scale;
+      const ang = Math.atan2(c.ty - c.y, c.tx - c.x);
+      const half = (c.fov * Math.PI) / 360;
+      const lx = cx + Math.cos(ang - half) * c.dist * scale;
+      const ly = cy + Math.sin(ang - half) * c.dist * scale;
+      const rx = cx + Math.cos(ang + half) * c.dist * scale;
+      const ry = cy + Math.sin(ang + half) * c.dist * scale;
+      out += `
+        <g class="svg-cam" data-id="${c.id}" style="cursor:pointer;">
+          <polygon points="${cx},${cy} ${lx},${ly} ${rx},${ry}" fill="rgba(52,211,153,0.16)" stroke="rgba(52,211,153,0.6)" stroke-width="1"/>
+          <circle cx="${cx}" cy="${cy}" r="6.5" fill="#10b981" stroke="#fff" stroke-width="1.5"/>
+          <text x="${cx}" y="${cy - 10}" fill="#a7f3d0" font-size="10" font-weight="700" text-anchor="middle">${c.label.split(" ")[0]}</text>
+        </g>
+      `;
+    }
+    for (const l of lights) {
+      const lx = ox + l.x * scale, ly = oy + l.y * scale;
+      out += `
+        <g class="svg-light" data-id="${l.id}" style="cursor:pointer;">
+          <circle cx="${lx}" cy="${ly}" r="6" fill="#fbbf24" stroke="#fff" stroke-width="1.2"/>
+          <text x="${lx}" y="${ly + 16}" fill="#fde68a" font-size="9" text-anchor="middle">☀ 灯光</text>
+        </g>
+      `;
+    }
+  }
+
+  svg.innerHTML = out;
+  svg.querySelectorAll(".svg-item, .svg-cam, .svg-light").forEach(el => {
+    el.addEventListener("click", () => {
+      const id = el.getAttribute("data-id");
+      const found = objects.find(o => o.id === id) || cameras.find(c => c.id === id) || lights.find(l => l.id === id);
+      if (found) selectObject({ id: found.id, name: found.name || found.label, tag: found.tag || "机位/灯光", desc: found.desc });
+    });
+  });
+}
+
+function selectObject(obj) {
+  STATE.selectedId = obj.id;
+  document.getElementById("inspectTag").textContent = obj.tag || "空间点位";
+  document.getElementById("inspectTitle").textContent = obj.name;
+  document.getElementById("inspectDesc").textContent = obj.desc;
+  render3D();
+  render2D();
+}
+
+// ======================== 渲染各内容面板 ========================
+function renderSceneDetails() {
+  const wrap = document.getElementById("sceneDetailCards");
+  const cards = SCENE_DETAILS[STATE.scene] || [];
+  wrap.innerHTML = cards.map(c => `
+    <div class="card">
+      <h3>${c.title}</h3>
+      <ul>${c.items.map(it => `<li>${it}</li>`).join("")}</ul>
+    </div>
+  `).join("");
+}
+
+function renderStyleCards() {
+  const wrap = document.getElementById("styleCards");
+  wrap.innerHTML = Object.entries(STYLES).map(([key, s]) => `
+    <div class="style-card ${STATE.style === key ? 'active' : ''}" data-pick-style="${key}">
+      <span class="style-rec">${s.badge}</span>
+      <h3 style="font-size:15px;margin-bottom:6px;padding-right:74px;">${s.name}</h3>
+      <p style="font-size:12.5px;color:var(--text-dim);min-height:56px;">${s.desc}</p>
+      <div class="swatches" style="margin-bottom:24px;">
+        ${s.swatches.map(sw => `<div class="swatch" style="background:${sw.color}"><span>${sw.label}</span></div>`).join("")}
+      </div>
+    </div>
+  `).join("");
+  wrap.querySelectorAll("[data-pick-style]").forEach(el => {
+    el.addEventListener("click", () => setStyle(el.getAttribute("data-pick-style")));
+  });
+}
+
+function renderBuyTable() {
+  const body = document.getElementById("buyTableBody");
+  const list = BUY_ITEMS.filter(it => STATE.catFilter === "all" || it.cat === STATE.catFilter);
+
+  const catLabel = { own: "已有复用", furniture: "桌椅家具", electronics: "电子网络", studio: "直播软装" };
+  const tierHtml = {
+    own: '<span class="tag tag-own">0元复用</span>',
+    must: '<span class="tag tag-must">基础必买</span>',
+    pro: '<span class="tag tag-pro">进阶升级</span>'
+  };
+
+  body.innerHTML = list.map(it => {
+    const sub = it.qty * it.price;
+    return `
+      <tr class="${it.checked ? '' : 'row-off'}">
+        <td><input type="checkbox" ${it.checked ? 'checked' : ''} data-toggle="${it.id}" style="width:16px;height:16px;accent-color:var(--accent);cursor:pointer;"></td>
+        <td style="font-weight:500;color:var(--text);">${it.name}</td>
+        <td><span style="color:var(--text-dim);font-size:12px;">${catLabel[it.cat] || it.cat}</span></td>
+        <td>${tierHtml[it.tier] || ''}</td>
+        <td style="color:var(--text-dim);font-size:12px;">${it.zone}</td>
+        <td>
+          ${it.tier === "own" ? `<span style="color:var(--text-dim);">${it.qty} 组</span>` : `
+            <div class="qty-ctrl">
+              <button data-qty="${it.id}" data-delta="-1">−</button>
+              <span>${it.qty}</span>
+              <button data-qty="${it.id}" data-delta="1">+</button>
+            </div>
+          `}
+        </td>
+        <td style="color:var(--text-dim);">${it.price === 0 ? "¥0" : "¥" + it.price.toLocaleString()}</td>
+        <td style="font-weight:700;color:${it.checked && sub > 0 ? 'var(--amber)' : 'var(--text-muted)'};">${sub === 0 ? "¥0" : "¥" + sub.toLocaleString()}</td>
+      </tr>
+    `;
+  }).join("");
+
+  // 统计 KPI
+  let ownCount = 0, mustSum = 0, proSum = 0;
+  for (const it of BUY_ITEMS) {
+    if (it.tier === "own") { ownCount++; continue; }
+    if (!it.checked) continue;
+    if (it.tier === "must") mustSum += it.qty * it.price;
+    else proSum += it.qty * it.price;
+  }
+  document.getElementById("kpiOwnCount").textContent = ownCount + " 组资产";
+  document.getElementById("kpiMustSum").textContent = "¥" + mustSum.toLocaleString();
+  document.getElementById("kpiProSum").textContent = "¥" + proSum.toLocaleString();
+  document.getElementById("kpiTotalSum").textContent = "¥" + (mustSum + proSum).toLocaleString();
+
+  body.querySelectorAll("[data-toggle]").forEach(el => {
+    el.addEventListener("change", () => {
+      const it = BUY_ITEMS.find(x => x.id === el.getAttribute("data-toggle"));
+      if (it) { it.checked = el.checked; saveItems(); renderBuyTable(); }
+    });
+  });
+  body.querySelectorAll("[data-qty]").forEach(el => {
+    el.addEventListener("click", () => {
+      const it = BUY_ITEMS.find(x => x.id === el.getAttribute("data-qty"));
+      const delta = parseInt(el.getAttribute("data-delta"), 10);
+      if (it) { it.qty = Math.max(1, it.qty + delta); saveItems(); renderBuyTable(); }
+    });
+  });
+}
+
+// ======================== 交互绑定 ========================
+function setScene(sc) {
+  STATE.scene = sc;
+  STATE.selectedId = null;
+  document.querySelectorAll("#scenePills .scene-btn").forEach(b => b.classList.toggle("active", b.dataset.scene === sc));
+
+  // 切换场景自动给最合理的默认遮光帘与镜头视角
+  if (sc === "live") {
+    STATE.curtainClosed = true;
+    setCameraPreset("live45");
+    selectObject({ id: "cam1", name: "AI 指挥室 45° 高机位直播方案", tag: "场景已切换", desc: "已自动拉合遮光帘防反光，西南高机位斜俯拍主播升降桌与北墙双大屏算力矩阵，点击右侧按钮可预览实播 HUD 构图。" });
+  } else if (sc === "keynote") {
+    STATE.curtainClosed = true;
+    setCameraPreset("north");
+    selectObject({ id: "stage_podium", name: "TED 级年度演讲主舞台", tag: "场景已切换", desc: "中央办公桌靠窗清空，北墙前释放 5m 净宽走位舞台 + 落地提词大屏 + 三点影视布光 + 三机位录播矩阵。" });
+  } else if (sc === "salon") {
+    STATE.curtainClosed = false;
+    setCameraPreset("overview");
+    selectObject({ id: "salon_host", name: "980元半天下午茶沙龙模式", tag: "场景已切换", desc: "下午 2-5 点模式：21-26 席折叠椅居中留 1.2m 摄影通道，吧台变茶歇台，靠窗算力长桌供嘉宾体验助推升单。" });
+  } else {
+    STATE.curtainClosed = false;
+    setCameraPreset("overview");
+    selectObject({ id: "boss_desk", name: "日常 5 人高人效协同办公模式", tag: "场景已切换", desc: "厂长升降桌居中背靠大屏随时可开播，2 张移动双人桌供固定协同办公，东侧 2.4m 长桌消化全部算力主机。" });
+  }
+  updateCurtainBtn();
+  renderSceneDetails();
+  render2D();
+  render3D();
+}
+
+function setStyle(stKey) {
+  STATE.style = stKey;
+  document.querySelectorAll("[data-style]").forEach(b => b.classList.toggle("active", b.dataset.style === stKey));
+  if (stKey === "cyber") { STATE.curtainClosed = true; updateCurtainBtn(); }
+  else if (stKey === "warm") { STATE.curtainClosed = false; updateCurtainBtn(); }
+  renderStyleCards();
+  render2D();
+  render3D();
+}
+
+function updateCurtainBtn() {
+  const btn = document.getElementById("btnCurtain");
+  btn.textContent = STATE.curtainClosed ? "遮光帘：已闭合防反光" : "遮光帘：开启自然光";
+  btn.classList.toggle("accent-on", STATE.curtainClosed);
+}
+
+function setCameraPreset(name) {
+  document.querySelectorAll("#camPresets .cam-btn").forEach(b => b.classList.toggle("active", b.dataset.cam === name));
+  const presets = {
+    overview: { yaw: -0.68, pitch: 0.56, zoom: 1.0, panX: 0, panY: 0 },
+    live45:   { yaw: -0.52, pitch: 0.34, zoom: 1.18, panX: -12, panY: 16 },
+    north:    { yaw: 0.02,  pitch: 0.28, zoom: 1.12, panX: -18, panY: 22 },
+    loft:     { yaw: 0.65,  pitch: 0.42, zoom: 1.12, panX: 25, panY: 10 },
+    top:      { yaw: 0.0,   pitch: 1.25, zoom: 0.96, panX: 0, panY: -10 }
+  };
+  if (presets[name]) STATE.targetCam = { ...presets[name] };
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2400);
+}
+
+// 3D 拖拽旋转 + 点击拾取
+let drag = { active: false, moved: false, lx: 0, ly: 0 };
+canvas.addEventListener("pointerdown", e => {
+  drag = { active: true, moved: false, lx: e.clientX, ly: e.clientY };
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener("pointermove", e => {
+  if (!drag.active) return;
+  const dx = e.clientX - drag.lx, dy = e.clientY - drag.ly;
+  if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+  drag.lx = e.clientX; drag.ly = e.clientY;
+  STATE.targetCam.yaw += dx * 0.008;
+  STATE.targetCam.pitch = Math.max(0.14, Math.min(1.42, STATE.targetCam.pitch + dy * 0.006));
+});
+canvas.addEventListener("pointerup", e => {
+  if (!drag.moved) {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    // 从上到下，后画的优先检测点击命中
+    for (let i = hitRegions.length - 1; i >= 0; i--) {
+      const h = hitRegions[i];
+      if (Math.hypot(mx - h.x, my - h.y) <= h.r) {
+        selectObject(h.obj);
+        break;
+      }
+    }
+  }
+  drag.active = false;
+});
+canvas.addEventListener("wheel", e => {
+  e.preventDefault();
+  STATE.targetCam.zoom = Math.max(0.65, Math.min(1.85, STATE.targetCam.zoom - e.deltaY * 0.001));
+}, { passive: false });
+
+// 按钮事件绑定
+document.querySelectorAll("#scenePills .scene-btn").forEach(b => b.addEventListener("click", () => setScene(b.dataset.scene)));
+document.querySelectorAll("[data-style]").forEach(b => b.addEventListener("click", () => setStyle(b.dataset.style)));
+document.querySelectorAll("#camPresets .cam-btn").forEach(b => b.addEventListener("click", () => setCameraPreset(b.dataset.cam)));
+
+document.querySelectorAll("[data-view]").forEach(b => {
+  b.addEventListener("click", () => {
+    const v = b.dataset.view;
+    STATE.viewMode = v;
+    document.querySelectorAll("[data-view]").forEach(x => x.classList.toggle("active", x.dataset.view === v));
+    const g = document.getElementById("viewportGrid");
+    g.classList.remove("mode-3d", "mode-2d");
+    if (v === "3d") g.classList.add("mode-3d");
+    if (v === "2d") g.classList.add("mode-2d");
+    setTimeout(() => { resizeCanvas(); render3D(); }, 30);
+  });
+});
+
+document.getElementById("btnCurtain").addEventListener("click", () => {
+  STATE.curtainClosed = !STATE.curtainClosed;
+  updateCurtainBtn();
+  render2D();
+  render3D();
+});
+document.getElementById("btnCamFov").addEventListener("click", e => {
+  STATE.showFov = !STATE.showFov;
+  e.target.textContent = STATE.showFov ? "机位视场角：显示" : "机位视场角：隐藏";
+  e.target.classList.toggle("active", STATE.showFov);
+  render2D();
+  render3D();
+});
+document.getElementById("btnLoft").addEventListener("click", e => {
+  STATE.showLoft = !STATE.showLoft;
+  e.target.textContent = STATE.showLoft ? "二层阁楼：显示" : "二层阁楼：隐藏";
+  e.target.classList.toggle("active", STATE.showLoft);
+  render2D();
+  render3D();
+});
+
+document.getElementById("zoomIn").addEventListener("click", () => { STATE.targetCam.zoom = Math.min(1.85, STATE.targetCam.zoom + 0.15); });
+document.getElementById("zoomOut").addEventListener("click", () => { STATE.targetCam.zoom = Math.max(0.65, STATE.targetCam.zoom - 0.15); });
+document.getElementById("zoomReset").addEventListener("click", () => setCameraPreset("overview"));
+
+document.querySelectorAll("#sectionTabs .sec-tab").forEach(b => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll("#sectionTabs .sec-tab").forEach(x => x.classList.remove("active"));
+    document.querySelectorAll(".sec-panel").forEach(p => p.classList.remove("active"));
+    b.classList.add("active");
+    document.getElementById(b.dataset.sec).classList.add("active");
+  });
+});
+
+document.querySelectorAll("#catFilters .pill-tab").forEach(b => {
+  b.addEventListener("click", () => {
+    STATE.catFilter = b.dataset.cat;
+    document.querySelectorAll("#catFilters .pill-tab").forEach(x => x.classList.toggle("active", x.dataset.cat === STATE.catFilter));
+    renderBuyTable();
+  });
+});
+
+document.getElementById("btnAddItem").addEventListener("click", () => {
+  const name = document.getElementById("newItemName").value.trim();
+  const price = parseInt(document.getElementById("newItemPrice").value, 10) || 0;
+  const qty = Math.max(1, parseInt(document.getElementById("newItemQty").value, 10) || 1);
+  if (!name) return showToast("请先输入物品名称");
+  BUY_ITEMS.push({
+    id: "u_" + Date.now(),
+    name,
+    cat: document.getElementById("newItemCat").value,
+    tier: document.getElementById("newItemTier").value,
+    zone: "自定义规划",
+    qty,
+    price,
+    checked: true
+  });
+  saveItems();
+  renderBuyTable();
+  document.getElementById("newItemName").value = "";
+  document.getElementById("newItemPrice").value = "";
+  showToast("已加入采购清单");
+});
+
+document.getElementById("btnResetBudget").addEventListener("click", () => {
+  BUY_ITEMS = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+  saveItems();
+  renderBuyTable();
+  showToast("已恢复默认采购勾选");
+});
+
+document.getElementById("btnCopyPlan").addEventListener("click", async () => {
+  const chosen = BUY_ITEMS.filter(x => x.checked && x.tier !== "own");
+  const must = chosen.filter(x => x.tier === "must");
+  const pro = chosen.filter(x => x.tier === "pro");
+  const fmt = arr => arr.map((x, i) => `${i + 1}. ${x.name} × ${x.qty}，参考 ¥${(x.qty * x.price).toLocaleString()}`).join("\n");
+  const total = chosen.reduce((s, x) => s + x.qty * x.price, 0);
+  const txt = `【深圳办公区新采购清单 · 风格：${STYLES[STATE.style].name}】\n\n一、基础必买\n${fmt(must) || "无"}\n\n二、进阶升级\n${fmt(pro) || "无"}\n\n预计总预算：¥${total.toLocaleString()}`;
+  try {
+    await navigator.clipboard.writeText(txt);
+    showToast("已复制采购清单，可直接粘贴到飞书群");
+  } catch {
+    prompt("复制以下清单内容：", txt);
+  }
+});
+
+// HUD 弹窗
+document.getElementById("btnHudModal").addEventListener("click", () => document.getElementById("hudModal").classList.add("show"));
+document.getElementById("closeHud").addEventListener("click", () => document.getElementById("hudModal").classList.remove("show"));
+document.getElementById("hudModal").addEventListener("click", e => { if (e.target.id === "hudModal") e.target.classList.remove("show"); });
+
+window.addEventListener("resize", () => { resizeCanvas(); render3D(); });
+
+// ======================== 启动初始化 ========================
+loadItems();
+resizeCanvas();
+renderSceneDetails();
+renderStyleCards();
+renderBuyTable();
+render2D();
+render3D();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
