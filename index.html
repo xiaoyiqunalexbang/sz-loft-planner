@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>深圳蛇口太子湾 · 136㎡ LOFT 办公与直播空间规划 V2</title>
+  <title>深圳蛇口太子湾 · 136㎡ LOFT 真实尺寸(9.0m×6.5m)与机位规划 V3</title>
   <style>
     :root {
       --bg: #0b0e14;
@@ -249,14 +249,14 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <div class="brand-mark">V2</div>
+      <div class="brand-mark">V3</div>
       <div class="brand-title">
-        <h1>深圳蛇口太子湾 · 136㎡ LOFT 全景空间与直播规划 V2</h1>
+        <h1>深圳蛇口太子湾 · 136㎡ LOFT 精准尺寸与机位规划 V3</h1>
         <div class="brand-meta">
-          <span class="new-tag">已按 56 秒完整实拍视频精准校准户型</span>
-          <span>地面 3 连预埋地插</span>
-          <span>二层 2.8m 上帝俯拍神机位</span>
-          <span>玄关+楼梯+开放厨房+独立卫浴</span>
+          <span class="new-tag">已按物理参照物校准：总宽9.0m×纵深6.5m · 大厅净宽6.2m</span>
+          <span>北白墙净宽4.5m红线</span>
+          <span>红框固定不动 / 蓝框2分钟轻移</span>
+          <span>二层2.8m上帝俯拍神机位</span>
         </div>
       </div>
     </div>
@@ -316,8 +316,8 @@
 
       <div class="pane pane-2d">
         <div class="pane-badge">
-          <span class="badge-chip">2D 全屋建筑平面图 V2</span>
-          <span class="badge-sub">10.8m × 8.6m · 含玄关、楼梯、厨房、独立卫浴、地插</span>
+          <span class="badge-chip">2D 真实尺寸平面图 V3</span>
+          <span class="badge-sub">9.0m × 6.5m · 大厅净宽6.2m · 北白墙4.5m · 15椅+5沙发=20人</span>
         </div>
         <div class="svg-wrap">
           <svg id="plan2d" viewBox="0 0 620 510" xmlns="http://www.w3.org/2000/svg"></svg>
@@ -577,15 +577,11 @@
 <div class="toast" id="toast">已复制</div>
 
 <script>
-// ======================== 56秒完整视频精准坐标系 ========================
-// X: 0~10.8m (西→东)
-//   X=0~2.8m: 西侧功能带 ， 北端玄关+楼梯(Y=0~2.4), 中段开放厨房+岩板吧台(Y=2.4~5.5), 南端独立卫浴(Y=5.5~8.6)
-//   二层木地板阁楼位于厨房吧台与南侧上方 (X=0~2.85, Y=2.0~6.2, Z=2.48m)
-//   X=2.8~10.8m: 主挑高大开间大厅 (净宽 8.0m × 纵深 8.6m × 挑高 4.6m)
-//     北墙 Y=0: 7.7m 纯白无柱主墙 + 东北角黑色三门玻璃展示柜 (X=9.3~10.7, Y=0~0.55) + 地面 3 连黄铜地插 (X=5.7, Y=1.75)
-//     东墙 X=10.8: 超高落地玻璃幕墙 + 白纱帘 + 新加电动深灰遮光帘
-//     南墙 Y=8.6: 现状深灰 L 型大沙发 + 焦糖橙懒人沙发 + 灰橙圆凳 + 浅灰金纹大地毯
-const ROOM = { W: 10.8, D: 8.6, H: 4.6, WEST_W: 2.8, LOFT_Y1: 2.1, LOFT_Y2: 6.1, LOFT_Z: 2.48 };
+// ======================== V3 真实物理参照物校准坐标系 ========================
+// 全屋总宽 9.0m，西功能带 2.8m + 挑高大厅净宽 6.2m，纵深 6.5m，层高 4.5m，大厅实测约 40㎡
+// 北墙可用纯白实墙净宽仅 4.5m，东端紧挨 1.35m 固定黑色三门玻璃展示柜，绝不超宽
+// 地面 3 连黄铜地插位于北墙前约 1.65m 居中，南墙 3.5m 深灰 L 型大沙发常驻不动
+const ROOM = { W: 9.0, D: 6.5, H: 4.5, WEST_W: 2.8, LOFT_Y1: 1.8, LOFT_Y2: 4.8, LOFT_Z: 2.4 };
 
 const STATE = {
   scene: "office",
@@ -641,184 +637,117 @@ const STYLES = {
 function getSceneObjects(scene) {
   const st = STYLES[STATE.style];
   const base = [
-    // 西北玄关+楼梯区
-    { id:"entry_stairs", name:"玄关格栅 + 深木直跑楼梯 + 弱电箱", tag:"56秒视频精准校准", kind:"fixed",
-      x:0.15, y:0.15, z:0, w:2.55, d:2.05, h:1.85, color:"#4a3528",
-      desc:"大门从西北角入户，走廊配灰木格栅与隐藏线性灯，右侧暗门收纳柜旁为上二层深木楼梯，楼梯墙面带弱电箱与强电箱，适合作为2000M宽带光猫与2.5G路由器隐蔽落位点。" },
-    // 西侧开放厨房+岩板吧台
-    { id:"kitchen_counter", name:"开放式厨房操作台，冰箱/洗碗机/小米净水器", tag:"场地原有精装", kind:"fixed",
-      x:0.12, y:2.4, z:0, w:0.75, d:3.0, h:1.95, color:"#3d3a37",
-      desc:"完整一字型现代厨房，自带双开门深灰大冰箱、油烟机电磁炉、水槽、壁挂小米直饮净水器与嵌入式洗碗机，茶歇洗杯零压力。" },
-    { id:"bar_island", name:"岩板灰木格栅岛台吧台 + 2黑高脚椅", tag:"场地原有 · 沙龙茶歇台", kind:"fixed",
-      x:1.45, y:2.65, z:0, w:1.3, d:2.35, h:1.02, color:"#555d6b",
-      desc:"位于二层阁楼正下方，浅色岩板台面配灰木竖格栅，日常冲咖啡谈事，办980元半天沙龙直接变身轻奢下午茶歇台。" },
-    // 西南独立卫生间
-    { id:"bathroom", name:"独立卫生间，智能马桶/洗漱镜柜/淋浴房", tag:"56秒视频精准校准", kind:"fixed",
-      x:0.15, y:5.75, z:0, w:2.45, d:2.65, h:2.35, color:"#323946",
-      desc:"位于开放厨房南侧尽头，带玻璃门、大镜柜洗手台、壁挂智能马桶与磨砂隔断淋浴间，满足团队全天办公与沙龙25位学员接待需求。" },
-    // 东北角通顶黑框三门玻璃展示柜
-    { id:"glass_cabinet", name:"东北角通顶黑色三门玻璃展示柜", tag:"场地原有高颜值陈列", kind:"fixed",
-      x:9.25, y:0.12, z:0, w:1.42, d:0.55, h:2.95, color:"#1b1f29",
-      desc:"视频实拍东北角通顶黑框透明玻璃展示柜，质感极佳，建议放书籍、奖杯与摄影器材并加内置暖光灯带，直播背景高级感翻倍。" },
-    // 地面预埋 3 连黄铜地插
-    { id:"floor_box", name:"北墙前地面预埋 3 连黄铜地插", tag:"56秒视频神级发现", kind:"power",
-      x:5.55, y:1.7, z:0.01, w:0.55, d:0.32, h:0.04, color:"#d97706",
-      desc:"实拍视频 00:14 确认：北墙前方居中地面已有 3 连预埋黄铜地插，厂长电动升降桌直接落在此处附近，取电联网零跨地飞线！" },
-    // 南墙现状沙发会客区，按00:21与00:54真实方位校准在南墙！
-    { id:"rug", name:"防回声扩展大地毯", tag:"声学刚需", kind:"rug",
-      x:3.35, y:4.65, z:0.01, w:5.0, d:3.45, h:0.03, color:STATE.style==="p1"?"#334155":"#aeb6be",
-      desc:"保留原屋浅灰金纹大地毯并向外扩容高密短绒地毯，有效吸收 4.6m 挑高空间的空旷混响回声。" },
-    { id:"sofa_l", name:"现状深灰 L 型大沙发，南墙，3个橙抱枕", tag:"场地原有", kind:"fixed",
-      x:4.45, y:7.35, z:0, w:3.65, d:1.05, h:0.78, color:"#555d6b",
-      desc:"真实靠南墙摆放的现代深灰大沙发，配 3 个焦糖橙抱枕与贵妃榻，日常接待、沙发访谈直播、沙龙前排贵宾席全通用。" },
-    { id:"sofa_l2", name:"L 型沙发贵妃榻", tag:"场地原有", kind:"fixed",
-      x:3.4, y:6.45, z:0, w:1.05, d:1.95, h:0.78, color:"#5c6575",
-      desc:"沙发西侧贵妃位，旁边配灰+橙双圆凳，构成自然围坐社交角。" },
-    { id:"orange_sofa", name:"焦糖橙毛毛虫懒人沙发", tag:"全屋视觉灵魂点缀", kind:"accent",
-      x:7.85, y:5.75, z:0, w:1.1, d:1.05, h:0.72, color:"#d96b38",
-      desc:"全屋最具辨识度的焦糖橙懒人沙发，与灰白空间撞色高级，非常适合做嘉宾对谈位与短视频打卡角。" },
-    { id:"plant_se", name:"大型琴叶榕绿植", tag:"软装提质感", kind:"plant",
-      x:9.75, y:7.35, z:0, w:0.75, d:0.75, h:1.85, color:"#3d7a5a",
-      desc:"置于东南落地窗角，替换掉原老式红木桌椅后瞬间柔化空间线条，直播与沙龙镜头极度加分。" }
+    { id:"entry_stairs", name:"玄关格栅 + 深木楼梯 + 弱电箱", tag:"固定不动", kind:"fixed",
+      x:0.08, y:0.08, z:0, w:2.68, d:1.72, h:1.85, color:"#4a3528",
+      desc:"大门西北角入户，走廊配灰木格栅，深木直跑楼梯墙面自带弱电箱，2000M宽带光猫与2.5G路由隐蔽落位。" },
+    { id:"kitchen_counter", name:"开放式厨房，冰箱/洗碗机/净水器", tag:"固定不动", kind:"fixed",
+      x:0.08, y:1.85, z:0, w:0.78, d:2.65, h:1.95, color:"#3d3a37",
+      desc:"一字型精装开放厨房，自带双开门大冰箱、嵌入式洗碗机、壁挂小米净水器。" },
+    { id:"bar_island", name:"岩板灰木吧台 + 2黑高脚椅", tag:"固定不动 · 茶歇台", kind:"fixed",
+      x:1.55, y:2.05, z:0, w:1.2, d:2.25, h:1.0, color:"#555d6b",
+      desc:"位于二层木地板阁楼正下方，固定不可移动，办980元半天沙龙直接化身下午茶歇台。" },
+    { id:"bathroom", name:"独立卫生间，智能马桶+淋浴", tag:"固定不动", kind:"fixed",
+      x:0.08, y:4.6, z:0, w:2.55, d:1.82, h:2.3, color:"#323946",
+      desc:"位于开放厨房南侧尽头，带大镜柜洗手台、壁挂智能马桶与淋浴间。" },
+    { id:"glass_cabinet", name:"东北角1.35m黑框三门玻璃展示柜", tag:"固定不动", kind:"fixed",
+      x:7.6, y:0.08, z:0, w:1.35, d:0.52, h:2.9, color:"#1b1f29",
+      desc:"固定入墙高颜值陈列柜，占北墙东端1.35m，令北墙可用纯白实墙净宽锁定为4.5m。" },
+    { id:"floor_box", name:"地面预埋3连黄铜地插", tag:"固定不动", kind:"power",
+      x:5.05, y:1.65, z:0.01, w:0.5, d:0.26, h:0.04, color:"#d97706",
+      desc:"实拍视频确认北墙前约1.65m地面居中已有3连黄铜地插，升降桌压在上方零跨地飞线。" },
+    { id:"rug", name:"防回声扩展短绒大地毯", tag:"声学刚需", kind:"rug",
+      x:3.25, y:2.8, z:0.01, w:4.5, d:3.2, h:0.03, color:STATE.style==="p1"?"#334155":"#aeb6be",
+      desc:"在大厅中央40㎡铺设高密防回声地毯，压住4.5m挑高混响。" },
+    { id:"sofa_l", name:"南墙深灰L型大沙发，3.5m常驻不动", tag:"固定常驻", kind:"fixed",
+      x:3.55, y:5.45, z:0, w:3.45, d:0.95, h:0.78, color:"#555d6b",
+      desc:"重型家具常驻南墙绝不高频搬动，沙龙直接坐4-5位VIP，彻底杜绝换场搬家Bug。" },
+    { id:"sofa_l2", name:"L型沙发贵妃榻", tag:"固定常驻", kind:"fixed",
+      x:3.55, y:4.75, z:0, w:0.95, d:0.75, h:0.78, color:"#5c6575",
+      desc:"与L型沙发一体的贵妃位，搭配灰橙双圆凳。" },
+    { id:"compute_table", name:"靠东窗2.0m固定算力设备长桌", tag:"固定常驻", kind:"fixed",
+      x:8.22, y:1.35, z:0, w:0.68, d:2.05, h:0.75, color:"#333c4d",
+      desc:"接替原红木桌位置，靠东落地窗仅占68cm宽，通电摆满Mac与主机全年不动。" },
+    { id:"orange_sofa", name:"焦糖橙懒人沙发", tag:"2分钟可轻移", kind:"accent",
+      x:7.2, y:4.65, z:0, w:0.92, d:0.92, h:0.72, color:"#d96b38",
+      desc:"极轻单手可拎，日常与沙龙随需微调位置。" }
   ];
 
-  // 北墙 7.7m 主背景大屏区，方案5为120寸抗光巨幕，其余为双85寸+蓝光机柜
-  const wallMatrix = STATE.style === "p5" ? [
-    { id:"screen_huge", name:"北墙 120 寸菲涅尔抗光巨幕 + 4K 激光投影", tag:"方案5高性价比巨幕", kind:"screen",
-      x:4.1, y:0.12, z:1.0, w:3.4, d:0.12, h:1.92, color:"#0284c7",
-      desc:"用 120 寸无缝抗光巨幕替代双 85 寸拼接，省下约 4000 元预算且年度演讲与沙龙演示画面更完整震撼。" }
+  const wallMatrix = (STATE.style === "p2" || STATE.style === "p5" || STATE.style === "p3") ? [
+    { id:"screen_huge", name:"北墙100寸无缝巨屏，宽2.24m严控4.5m内", tag:"零拼缝不超宽", kind:"screen",
+      x:4.25, y:0.08, z:1.05, w:2.24, d:0.12, h:1.35, color:"#0284c7",
+      desc:"严格控制在4.5m可用白墙内，两侧留足声学吸音格栅或吸音板，彻底消灭双屏拼缝与超宽Bug。" },
+    { id:"mini_screens", name:"底部矮柜监控小屏 × 4", tag:"极客氛围", kind:"screen",
+      x:3.8, y:0.28, z:0.42, w:3.1, d:0.24, h:0.38, color:"#0ea5e9",
+      desc:"矮柜摆4台状态副屏或超短焦激光电视，不劈开主屏。" }
   ] : [
-    { id:"screen_left", name:"北墙左主屏 · 85 寸 4K 商显", tag:"AI大屏矩阵", kind:"screen",
-      x:3.35, y:0.12, z:1.05, w:1.9, d:0.1, h:1.1, color:"#1d4ed8",
-      desc:"日常展示业务数据看板，直播实时呈现实战工作流，沙龙/演讲兼作主 PPT 演示屏。" },
-    { id:"rack_center", name:"中轴黑玻璃算力展示机柜 + 蓝光灯柱", tag:"参考图核心锚点", kind:"rack",
-      x:5.42, y:0.14, z:0.32, w:1.1, d:0.42, h:2.15, color:"#2563eb",
-      desc:"打造参考图同款硬核科技纵深感，内放 2.5G 交换机与算力设备加竖向科技蓝灯条，直播间 3 秒锁住观众好奇心。" },
-    { id:"screen_right", name:"北墙右主屏 · 85 寸 4K 商显", tag:"AI大屏矩阵", kind:"screen",
-      x:6.72, y:0.12, z:1.05, w:1.9, d:0.1, h:1.1, color:"#0284c7",
-      desc:"实时展示多 Agent 协同状态或学员成交案例墙，和左屏形成对称霸气指挥室背景。" },
-    { id:"mini_screens", name:"底部状态监控小屏 × 4", tag:"低成本极客细节", kind:"screen",
-      x:3.45, y:0.36, z:0.42, w:5.05, d:0.25, h:0.4, color:"#0ea5e9",
-      desc:"4 台 15.6 寸便携副屏排在北墙底部矮柜上，低成本拉满参考图同款多屏矩阵氛围。" }
+    { id:"screen_left", name:"北墙紧拼双75寸4K商显，总宽3.35m", tag:"严控4.5m内", kind:"screen",
+      x:3.65, y:0.08, z:1.05, w:3.35, d:0.1, h:1.02, color:"#1d4ed8",
+      desc:"两台75寸紧拼总宽3.35m，绝不在中间塞立柜劈屏，两侧留余量做吸音板或窄算力柱。" },
+    { id:"mini_screens", name:"底部矮柜监控小屏 × 4", tag:"极客氛围", kind:"screen",
+      x:3.75, y:0.28, z:0.42, w:3.15, d:0.24, h:0.38, color:"#0ea5e9",
+      desc:"4台15.6寸状态监控副屏，低成本复刻AI指挥室质感。" }
   ];
 
   let dynamic = [], cameras = [], lights = [];
-
   if (scene === "office") {
     dynamic = [
-      { id:"boss_desk", name:"厂长电动升降桌，压地插上方零飞线", tag:"301搬入核心位", kind:"desk",
-        x:4.9, y:2.05, z:0, w:1.85, d:0.85, h:0.78, color:st.deskColor,
-        desc:"直接落在北墙前 3 连黄铜地插上方，接电联网零跨地飞线，背靠 AI 大屏矩阵，坐姿办公与站立直播随时秒切。" },
-      { id:"compute_table", name:"靠窗 2.4m 算力设备长桌，二手/平价款", tag:"移走红木桌新位", kind:"desk",
-        x:9.1, y:2.1, z:0, w:1.25, d:2.75, h:0.75, color:"#333c4d",
-        desc:"沿东侧落地窗内侧摆设，安置 301 搬来的全部 iMac、Mac Studio、主机与小米打印机，整洁不占大厅核心面积。" },
-      { id:"team_desk_1", name:"双人协同办公桌 A，深圳二手/带轮款", tag:"团队工位 1-2", kind:"desk",
-        x:3.75, y:4.25, z:0, w:1.65, d:1.2, h:0.75, color:st.deskColor,
-        desc:"配 2 把深圳闲鱼二手西昊/京造工学椅，选带静音刹车万向轮款，办 980 元沙龙前 2 分钟推靠侧墙清场。" },
-      { id:"team_desk_2", name:"双人协同办公桌 B，深圳二手/带轮款", tag:"团队工位 3-4", kind:"desk",
-        x:6.1, y:4.25, z:0, w:1.65, d:1.2, h:0.75, color:st.deskColor,
-        desc:"配 2 把二手大牌工学椅，满足含厂长在内 5 人宽敞办公，通道净宽超 1.2m。" },
-      { id:"write_screen", name:"移动手写大屏，301 搬入", tag:"短视频随推随拍", kind:"screen",
-        x:8.55, y:5.15, z:0, w:0.32, d:1.4, h:1.75, color:"#0284c7",
-        desc:"靠东侧待命，需要录干货手写短视频或小会拆解模型时推到中央即拍。" }
+      { id:"boss_desk", name:"厂长电动升降桌，1.55m压地插", tag:"固定核心位", kind:"desk", x:4.65, y:1.55, z:0, w:1.55, d:0.75, h:0.78, color:st.deskColor, desc:"落在3连黄铜地插上方零飞线，日常办公+直播一步到位。" },
+      { id:"team_desk_1", name:"带轮折叠办公桌A，1.4m×0.65m", tag:"2分钟轻移", kind:"desk", x:3.45, y:3.05, z:0, w:1.45, d:0.68, h:0.75, color:st.deskColor, desc:"深圳二手震旦配静音刹车轮，沙龙前1分钟翻折推进吧台侧。" },
+      { id:"team_desk_2", name:"带轮折叠办公桌B，1.4m×0.65m", tag:"2分钟轻移", kind:"desk", x:5.35, y:3.05, z:0, w:1.45, d:0.68, h:0.75, color:st.deskColor, desc:"配2把深圳二手西昊M57/京造Z9工学椅，全员5人宽敞办公。" },
+      { id:"write_screen", name:"移动手写大屏", tag:"2分钟轻移", kind:"screen", x:7.45, y:3.65, z:0, w:0.3, d:0.95, h:1.72, color:"#0284c7", desc:"靠东待命，拍干货短视频随推随用。" }
     ];
-    cameras = [
-      { id:"cam_loft", label:"CAM-1 二层2.8m上帝机位", x:2.75, y:3.8, z:3.35, tx:6.0, ty:2.1, fov:50, dist:5.5, desc:"常驻二层木地板阁楼护栏边，完全不占一层走道，随时开机即可 45 度俯拍全景直播！" }
-    ];
+    cameras = [{ id:"camA", label:"机位A·办公16:9", x:3.35, y:5.15, z:1.45, tx:5.6, ty:1.7, fov:52, dist:3.8, desc:"南侧偏西1.45m平拍，完整收进6.2m×6.5m办公格局。" }];
   }
-
   if (scene === "live") {
     dynamic = [
-      { id:"boss_desk", name:"主播升降桌，斜置 15° 对准二层高机位", tag:"1号旗舰开播位", kind:"desk",
-        x:4.9, y:2.1, z:0, w:1.95, d:0.88, h:0.78, color:st.deskColor,
-        desc:"借地面预埋地插走线零穿帮，桌面摆双屏+笔记本，身后正对北墙双大屏与东北角黑玻璃柜，呈现硬核 AI 实战直播间。" },
-      { id:"compute_table", name:"靠窗真机算力墙，全景边缘信任背书", tag:"辅助入镜区", kind:"desk",
-        x:9.25, y:2.2, z:0, w:1.15, d:2.8, h:0.75, color:"#333c4d",
-        desc:"多台电脑主机真实运行亮屏，在竖屏广角边缘强化硬核科技团队质感。" },
-      { id:"write_screen", name:"2号位 · 站立手写讲解大屏", tag:"2号切片位", kind:"screen",
-        x:7.8, y:3.95, z:0, w:1.3, d:0.28, h:1.76, color:"#0284c7",
-        desc:"直播讲干货模型或拍深度短视频时秒切手写大屏，提升停留与转化。" },
-      { id:"control_desk", name:"导播推流中控桌，ROG 直播机+采集卡", tag:"场控副控位", kind:"desk",
-        x:3.35, y:4.85, z:0, w:1.45, d:0.75, h:0.75, color:"#333c4d",
-        desc:"隐藏在主镜头盲区，摆 ROG 直播电脑与采集卡，负责 OBS 切换机位与叠加实时数据 HUD。" }
+      { id:"boss_desk", name:"主播升降桌，压地插零飞线", tag:"1号开播位", kind:"desk", x:4.65, y:1.55, z:0, w:1.55, d:0.75, h:0.78, color:st.deskColor, desc:"正对二层2.8m上帝高机位，身后紧靠4.5m北墙大屏矩阵。" },
+      { id:"control_desk", name:"ROG导播推流小桌", tag:"2分钟轻移", kind:"desk", x:3.35, y:3.35, z:0, w:1.25, d:0.6, h:0.75, color:"#333c4d", desc:"藏于镜头盲区控OBS与实时HUD。" },
+      { id:"write_screen", name:"2号位手写讲解大屏", tag:"2分钟轻移", kind:"screen", x:6.75, y:2.75, z:0, w:1.05, d:0.28, h:1.72, color:"#0284c7", desc:"切干货手写讲解用。" }
     ];
     cameras = [
-      { id:"cam_loft", label:"CAM-1 二层2.8m上帝机位", x:2.75, y:4.25, z:3.38, tx:6.1, ty:1.4, fov:52, dist:5.8, desc:"56秒视频发现的绝杀神机位！三脚架支在二层阁楼护栏边配沙袋稳固，竖屏 9:16 完美复刻参考图高机位俯拍 AI 指挥室构图。" },
-      { id:"cam2", label:"CAM-2 正面特写 A7M4", x:6.0, y:4.25, z:1.45, tx:5.8, ty:2.2, fov:36, dist:3.2, desc:"索尼 A7M4 配变焦镜头抓人物清晰正面特写，高质感切片主力机位。" },
-      { id:"cam3", label:"CAM-3 沙发对谈位", x:5.8, y:4.85, z:1.35, tx:6.0, ty:7.6, fov:46, dist:3.4, desc:"面向南墙深灰 L 型沙发与焦糖橙懒人沙发，嘉宾做客 1 分钟切入商业访谈。" }
+      { id:"camB", label:"机位B·二层直播9:16", x:2.75, y:3.2, z:2.85, tx:5.6, ty:1.3, fov:48, dist:4.4, desc:"二层木地板阁楼护栏高2.8m上帝俯拍，绝不占用一层过道。" },
+      { id:"cam2", label:"CAM-2 正面特写A7M4", x:5.5, y:3.6, z:1.45, tx:5.4, ty:1.7, fov:36, dist:2.4, desc:"A7M4正面特写切片位。" }
     ];
-    lights = [
-      { id:"l1", label:"爱图仕柔光灯笼顶主光", x:4.4, y:3.1, z:2.65, desc:"301 现有爱图仕柔光灯笼给主播提供柔和均匀面光。" },
-      { id:"l2", label:"格栅柔光箱轮廓光", x:7.2, y:1.9, z:2.25, desc:"加装蜂巢格栅收束光线，勾勒肩部轮廓且绝不把北墙大屏照泛白。" }
-    ];
+    lights = [{ id:"l1", label:"爱图仕柔光灯笼主光", x:4.1, y:2.55, z:2.55, desc:"柔和面光不照白大屏。" }];
   }
-
   if (scene === "salon") {
     dynamic = [
-      { id:"salon_host", name:"980元半天沙龙主讲与答疑位", tag:"14:00-17:00 转化场", kind:"desk",
-        x:5.3, y:1.55, z:0, w:1.45, d:0.68, h:0.95, color:st.deskColor,
-        desc:"紧邻地面黄铜地插方便接麦接电脑，1小时主题分享+2小时一对一诊断答疑，依托北墙大屏直接推后端升单。" },
-      { id:"write_screen", name:"侧翼手写拆解板书屏", tag:"现场诊断利器", kind:"screen",
-        x:8.25, y:1.6, z:0, w:1.3, d:0.25, h:1.75, color:"#0284c7",
-        desc:"现场帮学员画商业模式图，极具专业压迫感，同时产出高传播力剪辑素材。" },
-      { id:"tea_cart", name:"下午茶轻茶歇移动车", tag:"吧台延伸社交", kind:"accent",
-        x:3.0, y:3.3, z:0, w:0.85, d:0.55, h:0.85, color:"#e67e45",
-        desc:"紧贴原屋岩板吧台与厨房冰箱净水器，轻松提供精品咖啡、茶饮与小点心。" },
-      { id:"demo_zone", name:"靠窗 AI 真机体验长桌", tag:"升单加分项", kind:"desk",
-        x:9.45, y:3.45, z:0, w:1.05, d:3.0, h:0.75, color:"#333c4d",
-        desc:"把办公桌与电脑矩阵靠窗整齐收拢并保持实时运行，中场休息让嘉宾零距离看真机工作流。" }
+      { id:"salon_host", name:"主讲操作台，升降桌微前移", tag:"14:00-17:00", kind:"desk", x:4.65, y:0.85, z:0, w:1.55, d:0.62, h:0.92, color:st.deskColor, desc:"紧靠北墙大屏与地插，无需搬离大厅。" },
+      { id:"write_screen", name:"侧翼手写拆解屏", tag:"2分钟轻移", kind:"screen", x:6.8, y:0.95, z:0, w:0.95, d:0.26, h:1.72, color:"#0284c7", desc:"答疑画商业模型用。" },
+      { id:"tea_cart", name:"移动茶歇推车", tag:"吧台延伸", kind:"accent", x:2.9, y:2.4, z:0, w:0.55, d:0.8, h:0.85, color:"#e67e45", desc:"紧贴固定岩板吧台提供下午茶。" }
     ];
     for (let r = 0; r < 3; r++) {
-      for (let c = 0; c < 7; c++) {
-        const cx = 3.6 + c * 0.72 + (c >= 4 ? 0.28 : 0);
-        const cy = 3.25 + r * 1.05;
+      for (let c = 0; c < 5; c++) {
         dynamic.push({
-          id:`chair_${r}_${c}`, name:`高颜值平价沙龙椅 第${r+1}排`, tag:"小几百元优选", kind:"chair",
-          x:cx, y:cy, z:0, w:0.46, d:0.46, h:0.78, color:r===0?"#e67e45":st.chairColor,
-          desc:"21 至 25 席整齐弧形排布，中间预留 1.2m 摄影游走通道，会后 5 分钟可折叠或垂直堆叠收纳进吧台侧。"
+          id:`ch_${r}_${c}`, name:`高颜值沙龙椅 第${r+1}排`, tag:"15椅+5沙发=20人", kind:"chair",
+          x:3.55 + c * 0.76 + (c >= 3 ? 0.32 : 0), y:2.25 + r * 0.86, z:0, w:0.44, d:0.44, h:0.78, color:r===0?"#e67e45":st.chairColor,
+          desc:"40㎡大厅真实舒适容量：15把高颜值堆叠/折叠椅 + 南墙L型沙发5位VIP = 20人热络不挤，留足摄影通道。"
         });
       }
     }
-    cameras = [
-      { id:"cam_loft", label:"CAM-1 二层2.8m全景俯拍", x:2.75, y:4.5, z:3.35, tx:6.2, ty:3.2, fov:54, dist:6.2, desc:"二层阁楼护栏俯拍满场 25 人盛况与主讲人同框，宣传片与朋友圈王炸视角！" },
-      { id:"cam2", label:"CAM-2 通道游走特写 A7M4", x:5.95, y:6.55, z:1.65, tx:5.95, ty:1.5, fov:44, dist:5.4, desc:"居中录主讲人与手写板书高清干货，单场切出 10+ 条短视频。" }
-    ];
-    lights = [{ id:"l1", label:"主讲区柔光主灯", x:4.1, y:2.4, z:2.55, desc:"4500K 柔和主光，保障讲师肤色通透、现场不刺眼。" }];
+    cameras = [{ id:"camC", label:"机位C·沙龙16:9", x:3.05, y:4.35, z:1.6, tx:6.0, ty:2.1, fov:54, dist:4.3, desc:"西南吧台角拍20人沙龙全景与茶歇氛围。" }];
+    lights = [{ id:"l1", label:"沙龙柔光主灯", x:3.9, y:1.9, z:2.5, desc:"4500K柔和主光。" }];
   }
-
   if (scene === "keynote") {
     dynamic = [
-      { id:"stage_podium", name:"TED 级年度演讲主舞台，5m × 2.2m", tag:"清空大厅变演播厅", kind:"stage",
-        x:3.55, y:1.05, z:0, w:5.3, d:2.1, h:0.14, color:"#1e293b",
-        desc:"全员带轮办公桌推靠东窗收起并拉闭深灰遮光帘，北墙前释放 5 米净宽演讲舞台，铺深色舞台毡电影感十足。" },
-      { id:"prompter", name:"落地超大提词器，301 手写屏降高", tag:"零低头演讲保障", kind:"screen",
-        x:5.45, y:3.75, z:0, w:1.35, d:0.25, h:1.15, color:"#0284c7",
-        desc:"把移动手写屏降到最低放在主机位下方，演讲者平视镜头自然脱稿发挥。" },
-      { id:"side_park", name:"办公桌临时靠窗停泊区", tag:"遮光帘后隐藏", kind:"desk",
-        x:9.55, y:2.6, z:0, w:1.0, d:3.8, h:0.75, color:"#2d3444",
-        desc:"移动办公桌统一推靠东侧退出主画面。" }
+      { id:"stage_podium", name:"4.0m×1.7m 精致演讲主舞台", tag:"真实尺寸舞台", kind:"stage", x:3.45, y:0.7, z:0, w:4.0, d:1.7, h:0.12, color:"#1e293b", desc:"带轮折叠桌清场，4.5m北墙前释放4m宽精致舞台，绝不夸大成百人礼堂。" },
+      { id:"prompter", name:"落地超大提词屏", tag:"手写屏降高", kind:"screen", x:4.85, y:2.68, z:0, w:1.1, d:0.24, h:1.05, color:"#0284c7", desc:"平视镜头零低头。" },
+      { id:"side_desk", name:"升降桌靠窗暂泊", tag:"遮光帘后", kind:"desk", x:7.35, y:3.6, z:0, w:0.75, d:1.55, h:0.75, color:"#2d3444", desc:"退出中轴主镜头。" }
     ];
-    for (let r = 0; r < 3; r++) {
-      for (let c = 0; c < 8; c++) {
-        dynamic.push({
-          id:`kc_${r}_${c}`, name:"年度演讲观众席", tag:"24-30席或纯镜头模式", kind:"chair",
-          x:3.5 + c * 0.68, y:4.85 + r * 0.85, z:0, w:0.44, d:0.44, h:0.76, color:st.chairColor,
-          desc:"支持 24-30 位私董铁军现场助阵烘托氛围，也可全收变身纯线上演播厅级个人大片。"
-        });
+    for (let r = 0; r < 2; r++) {
+      for (let c = 0; c < 5; c++) {
+        dynamic.push({ id:`kc_${r}_${c}`, name:"演讲前排观众椅", tag:"10椅+5沙发=15席", kind:"chair", x:3.55+c*0.72, y:3.38+r*0.78, z:0, w:0.44, d:0.44, h:0.76, color:st.chairColor, desc:"10把折叠椅加南墙沙发5位VIP，或全收做纯线上演播厅大片。" });
       }
     }
     cameras = [
-      { id:"cam1", label:"CAM-1 中轴全景机位", x:6.15, y:7.1, z:1.65, tx:6.15, ty:1.3, fov:44, dist:6.0, desc:"正对北墙主屏中轴线，完整收录巨屏主视觉与演讲走位。" },
-      { id:"cam2", label:"CAM-2 45°情绪特写 A7M4", x:3.45, y:4.25, z:1.55, tx:6.0, ty:1.8, fov:32, dist:4.0, desc:"金句输出时切特写，张力拉满。" },
-      { id:"cam_loft", label:"CAM-3 二层上帝全景机位", x:2.75, y:4.6, z:3.35, tx:6.4, ty:3.5, fov:56, dist:6.2, desc:"二层高空越肩俯拍全场观众与演讲台，年度演讲开场大片必杀镜头！" }
+      { id:"camD", label:"机位D·演讲中轴16:9", x:5.45, y:5.25, z:1.5, tx:5.45, ty:1.0, fov:44, dist:4.3, desc:"正对4.5m北墙主屏中轴线。" },
+      { id:"camB", label:"机位B·二层全景", x:2.75, y:3.2, z:2.85, tx:5.6, ty:2.0, fov:52, dist:4.5, desc:"二层高空越肩大片机位。" }
     ];
     lights = [
-      { id:"l1", label:"左前45°格栅主光", x:3.7, y:3.1, z:2.85, desc:"三点布光主光位，配格栅控光防溢出。" },
-      { id:"l2", label:"右前45°辅助柔光", x:8.5, y:3.1, z:2.75, desc:"补足暗部，走位右侧同样通透。" },
-      { id:"l3", label:"顶部井字梁逆光轮廓灯", x:6.1, y:0.95, z:3.45, desc:"把演讲者立体从深色大屏背景中分离出来。" }
+      { id:"l1", label:"左前45°格栅主光", x:3.5, y:2.4, z:2.75, desc:"格栅控光防溢屏。" },
+      { id:"l2", label:"右前45°辅助光", x:7.4, y:2.4, z:2.65, desc:"双侧均匀补光。" }
     ];
   }
-
   return { objects:[...base, ...wallMatrix, ...dynamic], cameras, lights };
 }
 
@@ -1073,14 +1002,14 @@ function tick() {
 // ======================== 2D SVG 建筑平面蓝图 ========================
 function render2D() {
   const svg = document.getElementById("plan2d");
-  const ox = 52, oy = 46, scale = 47;
+  const ox = 56, oy = 52, scale = 56;
   const rw = ROOM.W * scale, rd = ROOM.D * scale;
   let out = `
     <defs><pattern id="g2d" width="${scale}" height="${scale}" patternUnits="userSpaceOnUse"><path d="M ${scale} 0 L 0 0 0 ${scale}" fill="none" stroke="rgba(148,163,184,0.12)" stroke-width="1"/></pattern></defs>
     <rect x="${ox}" y="${oy}" width="${rw}" height="${rd}" fill="#121826" stroke="#94a3b8" stroke-width="3" rx="3"/>
     <rect x="${ox}" y="${oy}" width="${rw}" height="${rd}" fill="url(#g2d)"/>
-    <text x="${ox+rw/2}" y="${oy-16}" fill="#cbd5e1" font-size="11" text-anchor="middle" font-weight="600">北墙总宽约 10.8m · 大开间主白墙净宽约 7.7m · 东北角黑玻璃展示柜</text>
-    <text x="${ox-20}" y="${oy+rd/2}" fill="#cbd5e1" font-size="11" text-anchor="middle" transform="rotate(-90 ${ox-20} ${oy+rd/2})">纵深约 8.6m · 西侧玄关楼梯/厨房吧台/独立卫浴</text>
+    <text x="${ox+rw/2}" y="${oy-16}" fill="#cbd5e1" font-size="11" text-anchor="middle" font-weight="600">全屋总宽 9.0m · 大厅净宽 6.2m · 北白墙可用净宽 4.5m 红线 · 东北角1.35m黑玻璃柜</text>
+    <text x="${ox-20}" y="${oy+rd/2}" fill="#cbd5e1" font-size="11" text-anchor="middle" transform="rotate(-90 ${ox-20} ${oy+rd/2})">纵深 6.5m · 西2.8m玄关楼梯/厨房吧台/卫浴</text>
     <rect x="${ox+rw-4}" y="${oy+14}" width="8" height="${rd-28}" fill="${STATE.curtainClosed?'#475569':'#38bdf8'}" opacity="0.82"/>
     <text x="${ox+rw+16}" y="${oy+rd/2}" fill="${STATE.curtainClosed?'#94a3b8':'#7dd3fc'}" font-size="11" text-anchor="middle" transform="rotate(90 ${ox+rw+16} ${oy+rd/2})">${STATE.curtainClosed?'东侧深灰遮光帘已闭合':'东侧整面超高落地玻璃窗'}</text>
     ${STATE.showLoft ? `<rect x="${ox}" y="${oy+ROOM.LOFT_Y1*scale}" width="${ROOM.WEST_W*scale}" height="${(ROOM.LOFT_Y2-ROOM.LOFT_Y1)*scale}" fill="rgba(166,124,82,0.14)" stroke="#d97706" stroke-dasharray="6,4" stroke-width="1.6"/><text x="${ox+6}" y="${oy+ROOM.LOFT_Y1*scale+14}" fill="#fcd34d" font-size="9.5" font-weight="600">二层木地板阁楼投影</text>` : ""}
